@@ -11,7 +11,7 @@ set -euo pipefail
 
 PTERO_DIR="${PTERO_DIR:-/var/www/pterodactyl}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="7"
+VERSION="8"
 
 if [ ! -d "$PTERO_DIR/resources/views" ]; then
   echo "[ERROR] Pterodactyl directory not found: $PTERO_DIR"

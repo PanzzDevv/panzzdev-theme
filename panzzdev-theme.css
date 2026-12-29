@@ -1,47 +1,52 @@
 /* =========================================================
-   PanzzDev Theme v4 — Liquid Glass + Nook-Style Layout/Sidebar
+   PanzzDev Theme v8 — Liquid Glass + Nook-Style Layout
+   Fixed Desktop Sidebar Alignment, Mobile Overflow, Login Card,
+   StatBlocks, Anime Wallpaper (GPU layer) & Violet Scrollbar.
    Compatible with Pterodactyl 1.15.3 + Blueprint (zero rebuild)
    ========================================================= */
 :root {
   --pz-bg: #08080f;
-  --pz-glass: rgba(18, 16, 30, 0.44);
-  --pz-glass-card: rgba(18, 16, 30, 0.50);
-  --pz-glass-strong: rgba(14, 12, 24, 0.72);
-  --pz-glass-hover: rgba(30, 26, 50, 0.58);
-  --pz-glass-input: rgba(8, 7, 15, 0.54);
-  --pz-console-bg: rgba(8, 8, 14, 0.88);
+  --pz-glass: rgba(18, 16, 30, 0.46);
+  --pz-glass-card: rgba(18, 16, 30, 0.52);
+  --pz-glass-strong: rgba(14, 12, 24, 0.74);
+  --pz-glass-hover: rgba(30, 26, 50, 0.60);
+  --pz-glass-input: rgba(8, 7, 15, 0.56);
+  --pz-console-bg: rgba(8, 8, 14, 0.90);
 
   /* Specular glass borders */
-  --pz-border: rgba(255, 255, 255, 0.11);
-  --pz-border-top: rgba(255, 255, 255, 0.19);
-  --pz-border-hover: rgba(196, 181, 253, 0.40);
+  --pz-border: rgba(255, 255, 255, 0.12);
+  --pz-border-top: rgba(255, 255, 255, 0.20);
+  --pz-border-hover: rgba(196, 181, 253, 0.42);
 
   /* Signature Violet Accent */
   --pz-accent: #8b5cf6;
   --pz-accent-hover: #7c3aed;
-  --pz-accent-soft: rgba(139, 92, 246, 0.20);
-  --pz-accent-border: rgba(196, 181, 253, 0.30);
+  --pz-accent-soft: rgba(139, 92, 246, 0.22);
+  --pz-accent-border: rgba(196, 181, 253, 0.34);
   --pz-accent-ring: rgba(139, 92, 246, 0.28);
 
   /* Typography */
   --pz-text: #f3f1fc;
-  --pz-text-muted: #a6a0bc;
-  --pz-text-subtle: #7e7798;
+  --pz-text-muted: #aba5c2;
+  --pz-text-subtle: #827b9b;
 
   /* Deliberate Radius Scale */
   --pz-r-sm: 10px;
   --pz-r-md: 16px;
   --pz-r-lg: 22px;
 
-  /* Sidebar Width */
-  --pz-sidebar-w: 232px;
+  /* Desktop Layout Metrics */
+  --pz-shell-max: 1440px;
+  --pz-shell-pad: 1.25rem;
+  --pz-sidebar-w: 228px;
+  --pz-sidebar-gap: 1.25rem;
 
-  /* Blur (thick v4 iOS Liquid Glass) */
+  /* Blur (thick iOS Liquid Glass) */
   --pz-blur: blur(18px) saturate(150%);
   --pz-blur-nav: blur(22px) saturate(165%);
 }
 
-/* ---------- Anime Wallpaper Backdrop (GPU-composited for 60-120fps scroll) ---------- */
+/* ---------- Anime Wallpaper Backdrop (GPU-composited) ---------- */
 html {
   background-color: var(--pz-bg) !important;
   color: var(--pz-text) !important;
@@ -68,7 +73,7 @@ body::before {
   pointer-events: none;
   background-color: #08080f;
   background-image:
-    linear-gradient(180deg, rgba(10, 9, 20, 0.40) 0%, rgba(10, 9, 20, 0.56) 55%, rgba(8, 8, 15, 0.74) 100%),
+    linear-gradient(180deg, rgba(10, 9, 20, 0.42) 0%, rgba(10, 9, 20, 0.58) 55%, rgba(8, 8, 15, 0.76) 100%),
     url("/images/bg-anime.jpg?v=3");
   background-size: cover;
   background-position: center center;
@@ -94,7 +99,7 @@ p[class*="text-sm"] {
   color: #fff;
 }
 
-/* ---------- Sleek Liquid Glass Scrollbar (Desktop, Console, Horizontal Tabs) ---------- */
+/* ---------- Sleek Violet Glass Scrollbar ---------- */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(167, 139, 250, 0.65) rgba(14, 12, 26, 0.40);
@@ -133,18 +138,17 @@ p[class*="text-sm"] {
   background: transparent;
 }
 
-/* Horizontal pill bars get a slimmer clean track */
 #SubNavigation::-webkit-scrollbar,
 #NavigationBar::-webkit-scrollbar {
-  height: 6px;
-  width: 6px;
+  height: 5px;
+  width: 5px;
 }
 
 /* =========================================================
-   FLOATING LIQUID GLASS TOP NAVBAR (#NavigationBar)
+   TOP FLOATING LIQUID GLASS NAVBAR (#NavigationBar)
    ========================================================= */
 #NavigationBar {
-  background: rgba(15, 13, 25, 0.52) !important;
+  background: rgba(15, 13, 25, 0.54) !important;
   backdrop-filter: var(--pz-blur-nav) !important;
   -webkit-backdrop-filter: var(--pz-blur-nav) !important;
   border-bottom: 1px solid var(--pz-border) !important;
@@ -154,12 +158,86 @@ p[class*="text-sm"] {
   position: sticky;
   top: 0;
   z-index: 40;
+  overflow-x: auto !important;
+}
+
+#NavigationBar > div {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 3.6rem !important;
+  padding: 0 0.75rem !important;
+  box-sizing: border-box !important;
+}
+
+#NavigationBar #logo {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+#NavigationBar #logo a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px;
+  color: #f8f7ff !important;
+  font-weight: 700 !important;
+  font-size: 1.2rem !important;
+  letter-spacing: -0.025em !important;
+  padding: 0 0.5rem !important;
+  white-space: nowrap !important;
+}
+
+#NavigationBar #logo a::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  background: url("/favicon-panzzdev.svg?v=2") center / contain no-repeat;
+  border-radius: 7px;
+}
+
+/* Clean rounded icon buttons (remove default bg-black & cyan underline) */
+#NavigationBar > div > div:last-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+#NavigationBar > div > div:last-child > a,
+#NavigationBar > div > div:last-child > button,
+#NavigationBar > div > div:last-child > .navigation-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 38px !important;
+  padding: 0 13px !important;
+  border-radius: 10px !important;
+  color: #d7d2e8 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+#NavigationBar > div > div:last-child > a:hover,
+#NavigationBar > div > div:last-child > button:hover,
+#NavigationBar > div > div:last-child > .navigation-link:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+#NavigationBar > div > div:last-child > a.active {
+  background: var(--pz-accent-soft) !important;
+  color: #ede9fe !important;
+  box-shadow: inset 0 0 0 1px var(--pz-accent-border) !important;
 }
 
 @media (min-width: 1024px) {
   #NavigationBar {
-    width: calc(100% - 2.5rem) !important;
-    max-width: 1440px !important;
+    width: calc(100% - (var(--pz-shell-pad) * 2)) !important;
+    max-width: var(--pz-shell-max) !important;
     margin: 0.85rem auto 0 !important;
     top: 0.85rem;
     border: 1px solid var(--pz-border) !important;
@@ -172,100 +250,74 @@ p[class*="text-sm"] {
   }
 }
 
-/* Custom PanzzDev Monogram next to brand name */
-#NavigationBar #logo a {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px;
-  color: #f8f7ff !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.025em !important;
-}
-
-#NavigationBar #logo a::before {
-  content: "";
-  display: inline-block;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  background: url("/favicon-panzzdev.svg?v=2") center / contain no-repeat;
-  border-radius: 8px;
-}
-
-/* Navbar right action buttons */
-#NavigationBar a,
-#NavigationBar button {
-  color: #dcd8ec !important;
-  border-radius: 10px;
-  transition: background-color 0.15s ease, color 0.15s ease !important;
-}
-
-#NavigationBar a:hover,
-#NavigationBar button:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
-}
-
-#NavigationBar a.active {
-  color: #ddd6fe !important;
-  box-shadow: none !important;
-}
-
 /* =========================================================
-   NOOK-STYLE FLOATING GLASS SIDEBAR (#SubNavigation)
+   NOOK-STYLE SIDEBAR (#SubNavigation) — DESKTOP & MOBILE
    ========================================================= */
-/* Mobile / Tablet: Horizontal frosted pill bar */
+/* Mobile / Tablet (< 1024px): clean floating horizontal pill strip */
 #SubNavigation {
-  background: rgba(16, 14, 26, 0.48) !important;
+  margin: 0.65rem 0.75rem 0 !important;
+  border-radius: 14px !important;
+  background: rgba(16, 14, 28, 0.50) !important;
   backdrop-filter: var(--pz-blur) !important;
   -webkit-backdrop-filter: var(--pz-blur) !important;
-  border-bottom: 1px solid var(--pz-border) !important;
-  box-shadow: none !important;
+  border: 1px solid var(--pz-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.24) !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 
 #SubNavigation > div {
-  gap: 6px;
-  padding: 0.5rem 0.75rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0.45rem 0.55rem !important;
+  max-width: none !important;
+  margin: 0 !important;
 }
 
 #SubNavigation > div > a,
 #SubNavigation > div > div {
   margin-left: 0 !important;
-  padding: 0.5rem 0.9rem !important;
+  padding: 0.48rem 0.85rem !important;
   border-radius: 10px !important;
-  color: #c7c1dc !important;
+  color: #c9c3de !important;
+  font-size: 0.84rem !important;
   font-weight: 500 !important;
+  white-space: nowrap !important;
   box-shadow: none !important;
   border: 1px solid transparent !important;
-  transition: all 0.16s ease !important;
+  transition: all 0.15s ease !important;
 }
 
 #SubNavigation > div > a:hover {
-  background: rgba(255, 255, 255, 0.07) !important;
-  color: #fff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
 }
 
 #SubNavigation > div > a.active,
 #SubNavigation > div > a:active {
   background: var(--pz-accent-soft) !important;
   border-color: var(--pz-accent-border) !important;
-  color: #ede9fe !important;
+  color: #f5f3ff !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-/* Desktop (>= 1024px): Sleek Floating Left Sidebar */
+/* Desktop (>= 1024px): Fixed Floating Left Sidebar aligned with Navbar shell */
 @media (min-width: 1024px) {
   #SubNavigation {
     position: fixed !important;
     top: 5.35rem !important;
-    left: max(1.25rem, calc((100vw - 1440px) / 2)) !important;
+    left: max(var(--pz-shell-pad), calc((100vw - var(--pz-shell-max)) / 2)) !important;
     width: var(--pz-sidebar-w) !important;
-    max-height: calc(100vh - 6.6rem) !important;
+    max-height: calc(100vh - 6.45rem) !important;
+    margin: 0 !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     border: 1px solid var(--pz-border) !important;
     border-radius: 18px !important;
-    background: rgba(16, 14, 28, 0.50) !important;
+    background: rgba(16, 14, 28, 0.52) !important;
     box-shadow:
       inset 0 1px 0 var(--pz-border-top),
       0 18px 42px rgba(0, 0, 0, 0.34) !important;
@@ -279,15 +331,14 @@ p[class*="text-sm"] {
     font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--pz-text-subtle);
-    padding: 1rem 1.1rem 0.35rem;
+    padding: 0.95rem 1.05rem 0.35rem;
   }
 
   #SubNavigation > div {
     flex-direction: column !important;
     align-items: stretch !important;
-    max-width: none !important;
-    padding: 0.4rem 0.65rem 0.85rem !important;
-    gap: 4px !important;
+    padding: 0.35rem 0.6rem 0.8rem !important;
+    gap: 3px !important;
   }
 
   #SubNavigation > div > a,
@@ -295,9 +346,10 @@ p[class*="text-sm"] {
     display: flex !important;
     align-items: center !important;
     width: 100% !important;
-    padding: 0.62rem 0.9rem !important;
+    padding: 0.6rem 0.9rem !important;
     font-size: 0.875rem !important;
     border-radius: 11px !important;
+    box-sizing: border-box !important;
   }
 
   #SubNavigation > div > a:hover {
@@ -305,32 +357,41 @@ p[class*="text-sm"] {
   }
 
   #SubNavigation > div > a.active {
-    background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(139, 92, 246, 0.10)) !important;
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.10)) !important;
     border-color: var(--pz-accent-border) !important;
     color: #f5f3ff !important;
   }
 
-  /* Shift main page content beside floating sidebar automatically */
-  #app:has(#SubNavigation) #SubNavigation ~ div,
-  #app:has(#SubNavigation) main {
-    padding-left: calc(var(--pz-sidebar-w) + 1.5rem) !important;
+  /* Shift sibling ContentContainers cleanly using margins (NO inner padding squish!) */
+  #app #SubNavigation ~ div {
+    margin-left: calc(max(var(--pz-shell-pad), (100vw - var(--pz-shell-max)) / 2) + var(--pz-sidebar-w) + var(--pz-sidebar-gap)) !important;
+    margin-right: max(var(--pz-shell-pad), calc((100vw - var(--pz-shell-max)) / 2)) !important;
+    width: auto !important;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
   }
 
-  /* Keep centered inner container balanced next to sidebar */
-  #app:has(#SubNavigation) div[class*="ContentContainer"] {
-    max-width: 1180px !important;
-    margin-left: 0 !important;
+  /* Dashboard (no sidebar): match the exact navbar max width neatly */
+  #app:not(:has(#SubNavigation)) div[class*="ContentContainer"] {
+    max-width: var(--pz-shell-max) !important;
+    width: calc(100% - (var(--pz-shell-pad) * 2)) !important;
+    margin-left: auto !important;
     margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Tighter top gap under floating navbar */
+  #app #NavigationBar ~ div[class*="ContentContainer"] {
+    margin-top: 1.5rem !important;
   }
 }
 
 /* =========================================================
    NOOK-STYLE MODERN SERVER CARDS (ServerRow)
    ========================================================= */
-a[href^="/server/"] {
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease !important;
-}
-
 div[class*="GreyRowBox"],
 div[class*="ContentBox"],
 div[class*="TitledGreyBox"],
@@ -346,14 +407,17 @@ a[class*="ServerRow"] {
     0 12px 32px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* Server card extra polish & Nook-style left status strip */
-a[class*="ServerRow"],
-a[href^="/server/"][class*="StatusIndicatorBox"],
-div[class*="GreyRowBox"]:has(.status-bar),
-a[class*="GreyRowBox"]:has(.status-bar) {
-  padding: 1.05rem 1.25rem 1.05rem 1.45rem !important;
+/* Server card spacing & left status stripe */
+a[href^="/server/"] {
+  position: relative;
+  padding: 1rem 1.25rem 1rem 1.45rem !important;
   margin-top: 0.75rem !important;
   overflow: hidden !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+
+a[href^="/server/"]:first-of-type {
+  margin-top: 0 !important;
 }
 
 a[href^="/server/"]:hover {
@@ -365,8 +429,8 @@ a[href^="/server/"]:hover {
     0 16px 38px rgba(0, 0, 0, 0.36) !important;
 }
 
-/* Move status bar from right edge to crisp left accent pill */
-.status-bar {
+/* Move server card .status-bar to crisp left edge */
+a[href^="/server/"] .status-bar {
   left: 0 !important;
   right: auto !important;
   top: 12px !important;
@@ -385,10 +449,24 @@ a[href^="/server/"] .icon {
   border-radius: 12px !important;
   width: 42px !important;
   height: 42px !important;
+  min-width: 42px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   color: #ddd6fe !important;
+  flex-shrink: 0 !important;
+}
+
+/* Stat blocks in Server Console (CPU, Memory, Disk, Address, Uptime) */
+div[class*="stat_block"] {
+  background: var(--pz-glass-card) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: var(--pz-r-md) !important;
+  box-shadow:
+    inset 0 1px 0 var(--pz-border-top),
+    0 10px 26px rgba(0, 0, 0, 0.24) !important;
 }
 
 /* Card Header inside TitledGreyBox */
@@ -430,18 +508,49 @@ div[class*="TitledGreyBox"] div[class*="GreyRowBox"] {
   border-color: var(--pz-border) !important;
 }
 
-/* ---------- Login Card (Signature Liquid Glass Sheet) ---------- */
-form[class*="LoginForm"] > div,
-div[class*="LoginFormContainer"] > form > div {
-  background: rgba(18, 16, 32, 0.50) !important;
+/* =========================================================
+   LOGIN PAGE — True Dark Liquid Glass Card + PanzzDev Logo
+   ========================================================= */
+form > div:has(img[src*="pterodactyl.svg"]) {
+  background: rgba(18, 16, 32, 0.56) !important;
   backdrop-filter: blur(26px) saturate(165%) !important;
   -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: var(--pz-r-lg) !important;
+  padding: 2rem 1.75rem !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04),
     0 28px 70px rgba(0, 0, 0, 0.52) !important;
+}
+
+form > div:has(img[src*="pterodactyl.svg"]) label {
+  color: #dcd7ee !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Replace Pterodactyl mascot with clean PanzzDev monogram */
+form > div img[src*="pterodactyl.svg"] {
+  content: url("/favicon-panzzdev.svg?v=2") !important;
+  width: 112px !important;
+  height: 112px !important;
+  border-radius: 26px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42) !important;
+}
+
+@media (min-width: 768px) {
+  form > div:has(img[src*="pterodactyl.svg"]) {
+    padding: 2.25rem 2.25rem 2.25rem 1.25rem !important;
+    gap: 1.5rem !important;
+  }
+
+  form > div img[src*="pterodactyl.svg"] {
+    width: 140px !important;
+    height: 140px !important;
+    margin-left: 1rem !important;
+    margin-right: 1rem !important;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -527,7 +636,7 @@ select:focus {
   outline: none !important;
 }
 
-/* ---------- Console / Terminal (Solid for readability) ---------- */
+/* ---------- Console / Terminal (Dense for sharp readability) ---------- */
 .xterm,
 .xterm-viewport,
 .xterm-screen {
@@ -538,7 +647,7 @@ select:focus {
 /* Modals */
 div[role="dialog"] > div,
 div[class*="Modal"] > div[class*="bg-neutral"] {
-  background: rgba(18, 16, 32, 0.80) !important;
+  background: rgba(18, 16, 32, 0.84) !important;
   backdrop-filter: blur(24px) saturate(155%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
@@ -566,8 +675,63 @@ p[class*="Copyright"] {
   color: var(--pz-text-subtle) !important;
 }
 
-/* ---------- Mobile Ergonomics ---------- */
-@media (max-width: 640px) {
+/* =========================================================
+   MOBILE POLISH (< 640px) — Zero Overflow & Clean Tap Targets
+   ========================================================= */
+@media (max-width: 639px) {
+  /* Navbar fits 360px phones cleanly without horizontal bleed */
+  #NavigationBar > div {
+    height: 3.35rem !important;
+    padding: 0 0.45rem !important;
+  }
+
+  #NavigationBar #logo a {
+    font-size: 1.05rem !important;
+    padding: 0 0.35rem !important;
+    gap: 7px !important;
+  }
+
+  #NavigationBar #logo a::before {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  #NavigationBar > div > div:last-child {
+    gap: 2px !important;
+  }
+
+  #NavigationBar > div > div:last-child > a,
+  #NavigationBar > div > div:last-child > button,
+  #NavigationBar > div > div:last-child > .navigation-link {
+    padding: 0 9px !important;
+    height: 36px !important;
+  }
+
+  /* Comfortable spacing around Login Card on phones */
+  form > div:has(img[src*="pterodactyl.svg"]) {
+    margin: 0 0.75rem !important;
+    padding: 1.5rem 1.25rem !important;
+  }
+
+  /* Clean mobile ServerRow spacing & no crowding */
+  a[href^="/server/"] {
+    padding: 0.9rem 1rem 0.9rem 1.2rem !important;
+  }
+
+  a[href^="/server/"] .icon {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    margin-right: 0.75rem !important;
+  }
+
+  /* Full-width balanced content margins */
+  div[class*="ContentContainer"] {
+    margin-left: 0.75rem !important;
+    margin-right: 0.75rem !important;
+  }
+
+  /* Crisp tap sizes */
   button[class*="Button"] {
     min-height: 40px;
   }
@@ -578,10 +742,12 @@ p[class*="Copyright"] {
     min-height: 42px;
     font-size: 15px !important;
   }
+
   div[class*="GreyRowBox"],
   div[class*="ContentBox"],
   div[class*="TitledGreyBox"],
-  a[class*="ServerRow"] {
+  a[class*="ServerRow"],
+  div[class*="stat_block"] {
     backdrop-filter: blur(12px) saturate(135%) !important;
     -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
   }
@@ -635,7 +801,7 @@ body.skin-blue .right-side {
 
 .skin-blue .sidebar-menu > li.active > a,
 .skin-blue .sidebar-menu > li:hover > a {
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(139, 92, 246, 0.10)) !important;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.10)) !important;
   color: #f5f3ff !important;
 }
 
@@ -660,6 +826,11 @@ body.skin-blue .right-side {
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-bottom-left-radius: 16px !important;
   border-bottom-right-radius: 16px !important;
+}
+
+.box-body.table-responsive {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table > thead > tr > th,
@@ -693,5 +864,14 @@ body.skin-blue .right-side {
 
 .content-header > h1 {
   color: #f7f6ff !important;
+}
+
+@media (max-width: 767px) {
+  .skin-blue .main-header .logo {
+    border-right: none !important;
+  }
+  .skin-blue .content {
+    padding: 12px !important;
+  }
 }
 CSS
