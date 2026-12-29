@@ -1,0 +1,697 @@
+/* =========================================================
+   PanzzDev Theme v4 — Liquid Glass + Nook-Style Layout/Sidebar
+   Compatible with Pterodactyl 1.15.3 + Blueprint (zero rebuild)
+   ========================================================= */
+:root {
+  --pz-bg: #08080f;
+  --pz-glass: rgba(18, 16, 30, 0.44);
+  --pz-glass-card: rgba(18, 16, 30, 0.50);
+  --pz-glass-strong: rgba(14, 12, 24, 0.72);
+  --pz-glass-hover: rgba(30, 26, 50, 0.58);
+  --pz-glass-input: rgba(8, 7, 15, 0.54);
+  --pz-console-bg: rgba(8, 8, 14, 0.88);
+
+  /* Specular glass borders */
+  --pz-border: rgba(255, 255, 255, 0.11);
+  --pz-border-top: rgba(255, 255, 255, 0.19);
+  --pz-border-hover: rgba(196, 181, 253, 0.40);
+
+  /* Signature Violet Accent */
+  --pz-accent: #8b5cf6;
+  --pz-accent-hover: #7c3aed;
+  --pz-accent-soft: rgba(139, 92, 246, 0.20);
+  --pz-accent-border: rgba(196, 181, 253, 0.30);
+  --pz-accent-ring: rgba(139, 92, 246, 0.28);
+
+  /* Typography */
+  --pz-text: #f3f1fc;
+  --pz-text-muted: #a6a0bc;
+  --pz-text-subtle: #7e7798;
+
+  /* Deliberate Radius Scale */
+  --pz-r-sm: 10px;
+  --pz-r-md: 16px;
+  --pz-r-lg: 22px;
+
+  /* Sidebar Width */
+  --pz-sidebar-w: 232px;
+
+  /* Blur (thick v4 iOS Liquid Glass) */
+  --pz-blur: blur(18px) saturate(150%);
+  --pz-blur-nav: blur(22px) saturate(165%);
+}
+
+/* ---------- Anime Wallpaper Backdrop (GPU-composited for 60-120fps scroll) ---------- */
+html {
+  background-color: var(--pz-bg) !important;
+  color: var(--pz-text) !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  background-color: transparent !important;
+  color: var(--pz-text) !important;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #08080f;
+  background-image:
+    linear-gradient(180deg, rgba(10, 9, 20, 0.40) 0%, rgba(10, 9, 20, 0.56) 55%, rgba(8, 8, 15, 0.74) 100%),
+    url("/images/bg-anime.jpg?v=3");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+#app {
+  background: transparent !important;
+  min-height: 100vh;
+}
+
+code, pre,
+span[class*="font-mono"],
+p[class*="text-xs"],
+p[class*="text-sm"] {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.38);
+  color: #fff;
+}
+
+/* ---------- Sleek Liquid Glass Scrollbar (Desktop, Console, Horizontal Tabs) ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.65) rgba(14, 12, 26, 0.40);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(14, 12, 26, 0.40);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.80), rgba(124, 58, 237, 0.85));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  min-height: 36px;
+  min-width: 36px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(196, 181, 253, 0.95), rgba(139, 92, 246, 0.98));
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #c4b5fd;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Horizontal pill bars get a slimmer clean track */
+#SubNavigation::-webkit-scrollbar,
+#NavigationBar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+/* =========================================================
+   FLOATING LIQUID GLASS TOP NAVBAR (#NavigationBar)
+   ========================================================= */
+#NavigationBar {
+  background: rgba(15, 13, 25, 0.52) !important;
+  backdrop-filter: var(--pz-blur-nav) !important;
+  -webkit-backdrop-filter: var(--pz-blur-nav) !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(0, 0, 0, 0.28) !important;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+@media (min-width: 1024px) {
+  #NavigationBar {
+    width: calc(100% - 2.5rem) !important;
+    max-width: 1440px !important;
+    margin: 0.85rem auto 0 !important;
+    top: 0.85rem;
+    border: 1px solid var(--pz-border) !important;
+    border-radius: 16px !important;
+  }
+
+  #NavigationBar > div {
+    max-width: none !important;
+    padding: 0 1.25rem !important;
+  }
+}
+
+/* Custom PanzzDev Monogram next to brand name */
+#NavigationBar #logo a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px;
+  color: #f8f7ff !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+#NavigationBar #logo a::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: url("/favicon-panzzdev.svg?v=2") center / contain no-repeat;
+  border-radius: 8px;
+}
+
+/* Navbar right action buttons */
+#NavigationBar a,
+#NavigationBar button {
+  color: #dcd8ec !important;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+#NavigationBar a:hover,
+#NavigationBar button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+#NavigationBar a.active {
+  color: #ddd6fe !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   NOOK-STYLE FLOATING GLASS SIDEBAR (#SubNavigation)
+   ========================================================= */
+/* Mobile / Tablet: Horizontal frosted pill bar */
+#SubNavigation {
+  background: rgba(16, 14, 26, 0.48) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+  box-shadow: none !important;
+}
+
+#SubNavigation > div {
+  gap: 6px;
+  padding: 0.5rem 0.75rem !important;
+}
+
+#SubNavigation > div > a,
+#SubNavigation > div > div {
+  margin-left: 0 !important;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 10px !important;
+  color: #c7c1dc !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  transition: all 0.16s ease !important;
+}
+
+#SubNavigation > div > a:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #fff !important;
+}
+
+#SubNavigation > div > a.active,
+#SubNavigation > div > a:active {
+  background: var(--pz-accent-soft) !important;
+  border-color: var(--pz-accent-border) !important;
+  color: #ede9fe !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Desktop (>= 1024px): Sleek Floating Left Sidebar */
+@media (min-width: 1024px) {
+  #SubNavigation {
+    position: fixed !important;
+    top: 5.35rem !important;
+    left: max(1.25rem, calc((100vw - 1440px) / 2)) !important;
+    width: var(--pz-sidebar-w) !important;
+    max-height: calc(100vh - 6.6rem) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    border: 1px solid var(--pz-border) !important;
+    border-radius: 18px !important;
+    background: rgba(16, 14, 28, 0.50) !important;
+    box-shadow:
+      inset 0 1px 0 var(--pz-border-top),
+      0 18px 42px rgba(0, 0, 0, 0.34) !important;
+    z-index: 30;
+  }
+
+  #SubNavigation::before {
+    content: "NAVIGATION";
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--pz-text-subtle);
+    padding: 1rem 1.1rem 0.35rem;
+  }
+
+  #SubNavigation > div {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    max-width: none !important;
+    padding: 0.4rem 0.65rem 0.85rem !important;
+    gap: 4px !important;
+  }
+
+  #SubNavigation > div > a,
+  #SubNavigation > div > div {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0.62rem 0.9rem !important;
+    font-size: 0.875rem !important;
+    border-radius: 11px !important;
+  }
+
+  #SubNavigation > div > a:hover {
+    transform: translateX(2px);
+  }
+
+  #SubNavigation > div > a.active {
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(139, 92, 246, 0.10)) !important;
+    border-color: var(--pz-accent-border) !important;
+    color: #f5f3ff !important;
+  }
+
+  /* Shift main page content beside floating sidebar automatically */
+  #app:has(#SubNavigation) #SubNavigation ~ div,
+  #app:has(#SubNavigation) main {
+    padding-left: calc(var(--pz-sidebar-w) + 1.5rem) !important;
+  }
+
+  /* Keep centered inner container balanced next to sidebar */
+  #app:has(#SubNavigation) div[class*="ContentContainer"] {
+    max-width: 1180px !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+}
+
+/* =========================================================
+   NOOK-STYLE MODERN SERVER CARDS (ServerRow)
+   ========================================================= */
+a[href^="/server/"] {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease !important;
+}
+
+div[class*="GreyRowBox"],
+div[class*="ContentBox"],
+div[class*="TitledGreyBox"],
+a[class*="ServerRow"] {
+  background: var(--pz-glass-card) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: var(--pz-r-md) !important;
+  box-shadow:
+    inset 0 1px 0 var(--pz-border-top),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Server card extra polish & Nook-style left status strip */
+a[class*="ServerRow"],
+a[href^="/server/"][class*="StatusIndicatorBox"],
+div[class*="GreyRowBox"]:has(.status-bar),
+a[class*="GreyRowBox"]:has(.status-bar) {
+  padding: 1.05rem 1.25rem 1.05rem 1.45rem !important;
+  margin-top: 0.75rem !important;
+  overflow: hidden !important;
+}
+
+a[href^="/server/"]:hover {
+  background: var(--pz-glass-hover) !important;
+  border-color: var(--pz-border-hover) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 38px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Move status bar from right edge to crisp left accent pill */
+.status-bar {
+  left: 0 !important;
+  right: auto !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  height: auto !important;
+  width: 4px !important;
+  margin: 0 !important;
+  border-radius: 0 999px 999px 0 !important;
+  opacity: 0.92 !important;
+}
+
+/* Crisp frosted server icon badge */
+a[href^="/server/"] .icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
+  width: 42px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ddd6fe !important;
+}
+
+/* Card Header inside TitledGreyBox */
+div[class*="TitledGreyBox"] > div:first-child {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top-left-radius: calc(var(--pz-r-md) - 1px) !important;
+  border-top-right-radius: calc(var(--pz-r-md) - 1px) !important;
+}
+
+/* Prevent double-blur nesting inside already-glass boxes */
+div[class*="ContentBox"] div[class*="GreyRowBox"],
+div[class*="TitledGreyBox"] div[class*="GreyRowBox"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  box-shadow: none !important;
+}
+
+/* Neutral Tailwind surface remap */
+.bg-neutral-900,
+.bg-neutral-800,
+.bg-gray-900,
+.bg-gray-800 {
+  background-color: var(--pz-glass-strong) !important;
+}
+
+.bg-neutral-700,
+.bg-gray-700 {
+  background-color: rgba(34, 30, 52, 0.72) !important;
+}
+
+.border-neutral-800,
+.border-neutral-700,
+.border-neutral-600,
+.border-gray-800,
+.border-gray-700,
+.border-gray-600 {
+  border-color: var(--pz-border) !important;
+}
+
+/* ---------- Login Card (Signature Liquid Glass Sheet) ---------- */
+form[class*="LoginForm"] > div,
+div[class*="LoginFormContainer"] > form > div {
+  background: rgba(18, 16, 32, 0.50) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--pz-r-lg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 28px 70px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* ---------- Buttons ---------- */
+button[class*="Button"]:not([class*="Danger"]):not([class*="Secondary"]):not(.bg-red-600):not(.bg-red-500):not(.bg-green-600):not(.bg-green-500):not(.bg-neutral-500):not(.bg-neutral-600),
+.bg-primary-600,
+.bg-primary-500,
+.bg-blue-600,
+.bg-blue-500,
+.bg-cyan-600,
+.bg-cyan-500 {
+  background: linear-gradient(180deg, rgba(154, 114, 250, 0.94), rgba(124, 58, 237, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  border-radius: var(--pz-r-sm) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 18px rgba(109, 40, 217, 0.28) !important;
+  transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
+}
+
+button[class*="Button"]:not([class*="Danger"]):not([class*="Secondary"]):not(.bg-red-600):not(.bg-red-500):not(.bg-green-600):not(.bg-green-500):not(.bg-neutral-500):not(.bg-neutral-600):hover,
+.bg-primary-600:hover,
+.bg-primary-500:hover,
+.bg-blue-600:hover,
+.bg-blue-500:hover,
+.bg-cyan-600:hover,
+.bg-cyan-500:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 8px 24px rgba(124, 58, 237, 0.38) !important;
+}
+
+button.bg-green-600, button.bg-green-500 {
+  background: rgba(16, 185, 129, 0.90) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: var(--pz-r-sm) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+button.bg-red-600, button.bg-red-500 {
+  background: rgba(225, 29, 72, 0.90) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: var(--pz-r-sm) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+button.bg-neutral-500, button.bg-neutral-600,
+button[class*="Secondary"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--pz-text) !important;
+  border-radius: var(--pz-r-sm) !important;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Inputs ---------- */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  background: var(--pz-glass-input) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--pz-text) !important;
+  border-radius: var(--pz-r-sm) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--pz-accent) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 0 3px var(--pz-accent-ring) !important;
+  outline: none !important;
+}
+
+/* ---------- Console / Terminal (Solid for readability) ---------- */
+.xterm,
+.xterm-viewport,
+.xterm-screen {
+  background-color: var(--pz-console-bg) !important;
+  border-radius: 12px !important;
+}
+
+/* Modals */
+div[role="dialog"] > div,
+div[class*="Modal"] > div[class*="bg-neutral"] {
+  background: rgba(18, 16, 32, 0.80) !important;
+  backdrop-filter: blur(24px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: var(--pz-r-lg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 64px rgba(0, 0, 0, 0.56) !important;
+}
+
+/* Links & Muted Text */
+.text-primary-400,
+.text-primary-500,
+.text-cyan-400,
+.text-blue-400 {
+  color: #c4b5fd !important;
+}
+
+.text-neutral-400,
+.text-gray-400 {
+  color: var(--pz-text-muted) !important;
+}
+
+footer,
+p[class*="Copyright"] {
+  color: var(--pz-text-subtle) !important;
+}
+
+/* ---------- Mobile Ergonomics ---------- */
+@media (max-width: 640px) {
+  button[class*="Button"] {
+    min-height: 40px;
+  }
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  select {
+    min-height: 42px;
+    font-size: 15px !important;
+  }
+  div[class*="GreyRowBox"],
+  div[class*="ContentBox"],
+  div[class*="TitledGreyBox"],
+  a[class*="ServerRow"] {
+    backdrop-filter: blur(12px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+  }
+}
+
+/* =========================================================
+   ADMIN PANEL (AdminLTE) — Floating Glass Sidebar + Cards
+   ========================================================= */
+body.skin-blue,
+body.skin-blue .wrapper,
+body.skin-blue .content-wrapper,
+body.skin-blue .right-side {
+  background-color: transparent !important;
+  color: var(--pz-text) !important;
+}
+
+.skin-blue .main-header .navbar,
+.skin-blue .main-header .logo {
+  background: rgba(15, 13, 25, 0.62) !important;
+  backdrop-filter: var(--pz-blur-nav) !important;
+  -webkit-backdrop-filter: var(--pz-blur-nav) !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+  color: #f7f6ff !important;
+}
+
+.skin-blue .main-header .logo {
+  border-right: 1px solid var(--pz-border) !important;
+  font-weight: 700 !important;
+}
+
+.skin-blue .main-sidebar,
+.skin-blue .left-side {
+  background: rgba(12, 11, 20, 0.66) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border-right: 1px solid var(--pz-border) !important;
+}
+
+.skin-blue .sidebar-menu > li > a {
+  border-radius: 10px !important;
+  margin: 2px 8px !important;
+  border-left: none !important;
+}
+
+.skin-blue .sidebar-menu > li.header {
+  background: transparent !important;
+  color: var(--pz-text-subtle) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.1em !important;
+}
+
+.skin-blue .sidebar-menu > li.active > a,
+.skin-blue .sidebar-menu > li:hover > a {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(139, 92, 246, 0.10)) !important;
+  color: #f5f3ff !important;
+}
+
+.box {
+  background: rgba(18, 16, 32, 0.56) !important;
+  backdrop-filter: blur(16px) saturate(142%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(142%) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 12px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
+.box-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--pz-text) !important;
+}
+
+.box-footer {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom-left-radius: 16px !important;
+  border-bottom-right-radius: 16px !important;
+}
+
+.table > thead > tr > th,
+.table > tbody > tr > td {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--pz-text) !important;
+}
+
+.table-hover > tbody > tr:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.form-control {
+  background: var(--pz-glass-input) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--pz-text) !important;
+  border-radius: 9px !important;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #9a72fa, #7c3aed) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 9px !important;
+}
+
+.main-footer {
+  background: rgba(12, 11, 20, 0.58) !important;
+  border-top: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-subtle) !important;
+}
+
+.content-header > h1 {
+  color: #f7f6ff !important;
+}
+CSS
