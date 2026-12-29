@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==========================================================
-# PanzzDev Theme v9 Installer (Liquid Glass + Anime + Violet)
+# PanzzDev Theme v10 Installer (Liquid Glass + Anime + Violet)
 # Usage:
 #   bash install.sh              # Install / update theme
 #   bash install.sh --uninstall  # Remove theme cleanly
@@ -11,7 +11,7 @@ set -euo pipefail
 
 PTERO_DIR="${PTERO_DIR:-/var/www/pterodactyl}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="9"
+VERSION="10"
 
 if [ ! -d "$PTERO_DIR/resources/views" ]; then
   echo "[ERROR] Pterodactyl directory not found: $PTERO_DIR"

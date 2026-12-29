@@ -1,4 +1,4 @@
-# PanzzDev Theme (v9)
+# PanzzDev Theme (v10)
 
 Custom **Liquid Glass (Dark + Violet)** theme for Pterodactyl Panel `1.15.x` with:
 - Frosted glass navbar, floating left sidebar (desktop) / horizontal pill bar (mobile) — compatible with both Blueprint Framework and vanilla Pterodactyl

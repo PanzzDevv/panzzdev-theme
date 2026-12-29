@@ -227,14 +227,19 @@ div[class*="ProgressBar__BarFill"] {
   overflow-y: hidden !important;
 }
 
-#NavigationBar > div,
-#app > div:first-child:has(#logo) > div {
+#NavigationBar > div:has(> #logo),
+#app > div:first-child:has(#logo) > div:has(> #logo) {
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
   height: var(--pz-nav-h) !important;
   padding: 0 0.75rem !important;
   box-sizing: border-box !important;
+}
+
+#NavigationBar > div:not(:has(> #logo)):empty,
+#app > div:first-child:has(#logo) > div:not(:has(> #logo)):empty {
+  display: none !important;
 }
 
 #NavigationBar #logo,
@@ -279,8 +284,8 @@ div[class*="ProgressBar__BarFill"] {
 }
 
 /* Clean rounded icon buttons */
-#NavigationBar > div > div:last-child,
-#app > div:first-child:has(#logo) > div > div:last-child {
+#NavigationBar > div:has(> #logo) > div:last-child,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child {
   display: flex !important;
   align-items: center !important;
   gap: 4px !important;
@@ -288,12 +293,12 @@ div[class*="ProgressBar__BarFill"] {
   height: 100% !important;
 }
 
-#NavigationBar > div > div:last-child > a,
-#NavigationBar > div > div:last-child > button,
-#NavigationBar > div > div:last-child > .navigation-link,
-#app > div:first-child:has(#logo) > div > div:last-child > a,
-#app > div:first-child:has(#logo) > div > div:last-child > button,
-#app > div:first-child:has(#logo) > div > div:last-child > .navigation-link {
+#NavigationBar > div:has(> #logo) > div:last-child > a,
+#NavigationBar > div:has(> #logo) > div:last-child > button,
+#NavigationBar > div:has(> #logo) > div:last-child > .navigation-link,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > a,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > button,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > .navigation-link {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -308,20 +313,20 @@ div[class*="ProgressBar__BarFill"] {
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
 
-#NavigationBar > div > div:last-child > a:hover,
-#NavigationBar > div > div:last-child > button:hover,
-#NavigationBar > div > div:last-child > .navigation-link:hover,
-#app > div:first-child:has(#logo) > div > div:last-child > a:hover,
-#app > div:first-child:has(#logo) > div > div:last-child > button:hover,
-#app > div:first-child:has(#logo) > div > div:last-child > .navigation-link:hover {
+#NavigationBar > div:has(> #logo) > div:last-child > a:hover,
+#NavigationBar > div:has(> #logo) > div:last-child > button:hover,
+#NavigationBar > div:has(> #logo) > div:last-child > .navigation-link:hover,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > a:hover,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > button:hover,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > .navigation-link:hover {
   background: rgba(255, 255, 255, 0.09) !important;
   border-color: rgba(255, 255, 255, 0.10) !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
 
-#NavigationBar > div > div:last-child > a.active,
-#app > div:first-child:has(#logo) > div > div:last-child > a.active {
+#NavigationBar > div:has(> #logo) > div:last-child > a.active,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > a.active {
   background: var(--pz-accent-soft) !important;
   border-color: var(--pz-accent-border) !important;
   color: #ede9fe !important;
@@ -329,8 +334,8 @@ div[class*="ProgressBar__BarFill"] {
 }
 
 /* Circular Avatar inside navbar */
-#NavigationBar > div > div:last-child img,
-#app > div:first-child:has(#logo) > div > div:last-child img {
+#NavigationBar > div:has(> #logo) > div:last-child img,
+#app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child img {
   border-radius: 999px !important;
   box-shadow: 0 0 0 1.5px rgba(196, 181, 253, 0.45) !important;
 }
@@ -346,8 +351,8 @@ div[class*="ProgressBar__BarFill"] {
     border-radius: 16px !important;
   }
 
-  #NavigationBar > div,
-  #app > div:first-child:has(#logo) > div {
+  #NavigationBar > div:has(> #logo),
+  #app > div:first-child:has(#logo) > div:has(> #logo) {
     max-width: none !important;
     padding: 0 1.25rem !important;
   }
@@ -372,8 +377,8 @@ div[class*="SubNavigation"] {
   -webkit-overflow-scrolling: touch;
 }
 
-#SubNavigation > div,
-div[class*="SubNavigation"] > div {
+#SubNavigation > div:has(> a),
+div[class*="SubNavigation"] > div:has(> a) {
   display: flex !important;
   align-items: center !important;
   gap: 5px !important;
@@ -382,10 +387,15 @@ div[class*="SubNavigation"] > div {
   margin: 0 !important;
 }
 
-#SubNavigation > div > a,
-#SubNavigation > div > div,
-div[class*="SubNavigation"] > div > a,
-div[class*="SubNavigation"] > div > div {
+#SubNavigation > div:not(:has(a)):empty,
+div[class*="SubNavigation"] > div:not(:has(a)):empty {
+  display: none !important;
+}
+
+#SubNavigation > div:has(> a) > a,
+#SubNavigation > div:has(> a) > div,
+div[class*="SubNavigation"] > div:has(> a) > a,
+div[class*="SubNavigation"] > div:has(> a) > div {
   margin: 0 !important;
   padding: 0.46rem 0.85rem !important;
   border-radius: 10px !important;
@@ -403,17 +413,17 @@ div[class*="SubNavigation"] > div > div {
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
 }
 
-#SubNavigation > div > a:hover,
-div[class*="SubNavigation"] > div > a:hover {
+#SubNavigation > div:has(> a) > a:hover,
+div[class*="SubNavigation"] > div:has(> a) > a:hover {
   background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
 
-#SubNavigation > div > a.active,
-#SubNavigation > div > a:active,
-div[class*="SubNavigation"] > div > a.active,
-div[class*="SubNavigation"] > div > a:active {
+#SubNavigation > div:has(> a) > a.active,
+#SubNavigation > div:has(> a) > a:active,
+div[class*="SubNavigation"] > div:has(> a) > a.active,
+div[class*="SubNavigation"] > div:has(> a) > a:active {
   background: var(--pz-accent-soft) !important;
   border-color: var(--pz-accent-border) !important;
   color: #f5f3ff !important;
@@ -452,18 +462,18 @@ div[class*="SubNavigation"] > div > a:active {
     padding: 0.95rem 1.05rem 0.4rem;
   }
 
-  #SubNavigation > div,
-  div[class*="SubNavigation"] > div {
+  #SubNavigation > div:has(> a),
+  div[class*="SubNavigation"] > div:has(> a) {
     flex-direction: column !important;
     align-items: stretch !important;
     padding: 0.25rem 0.6rem 0.8rem !important;
     gap: 3px !important;
   }
 
-  #SubNavigation > div > a,
-  #SubNavigation > div > div,
-  div[class*="SubNavigation"] > div > a,
-  div[class*="SubNavigation"] > div > div {
+  #SubNavigation > div:has(> a) > a,
+  #SubNavigation > div:has(> a) > div,
+  div[class*="SubNavigation"] > div:has(> a) > a,
+  div[class*="SubNavigation"] > div:has(> a) > div {
     display: flex !important;
     align-items: center !important;
     gap: 8px !important;
@@ -474,21 +484,21 @@ div[class*="SubNavigation"] > div > a:active {
     box-sizing: border-box !important;
   }
 
-  #SubNavigation > div > a:hover,
-  div[class*="SubNavigation"] > div > a:hover {
+  #SubNavigation > div:has(> a) > a:hover,
+  div[class*="SubNavigation"] > div:has(> a) > a:hover {
     transform: translateX(2px) !important;
   }
 
-  #SubNavigation > div > a.active,
-  div[class*="SubNavigation"] > div > a.active {
+  #SubNavigation > div:has(> a) > a.active,
+  div[class*="SubNavigation"] > div:has(> a) > a.active {
     background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.10)) !important;
     border-color: var(--pz-accent-border) !important;
     color: #f5f3ff !important;
   }
 
   /* Subtle separator & label for root-admin link back to Admin Panel */
-  #SubNavigation > div > a[href^="/admin/servers/view/"],
-  div[class*="SubNavigation"] > div > a[href^="/admin/servers/view/"] {
+  #SubNavigation > div:has(> a) > a[href^="/admin/servers/view/"],
+  div[class*="SubNavigation"] > div:has(> a) > a[href^="/admin/servers/view/"] {
     margin-top: 0.5rem !important;
     padding-top: 0.65rem !important;
     border-top: 1px solid var(--pz-border-soft) !important;
@@ -497,8 +507,8 @@ div[class*="SubNavigation"] > div > a:active {
     font-size: 0.82rem !important;
   }
 
-  #SubNavigation > div > a[href^="/admin/servers/view/"]::after,
-  div[class*="SubNavigation"] > div > a[href^="/admin/servers/view/"]::after {
+  #SubNavigation > div:has(> a) > a[href^="/admin/servers/view/"]::after,
+  div[class*="SubNavigation"] > div:has(> a) > a[href^="/admin/servers/view/"]::after {
     content: "Manage in Admin";
     font-weight: 500;
   }
@@ -1236,8 +1246,8 @@ p[class*="Copyright"] {
    MOBILE POLISH — CLIENT PANEL (< 640px)
    ========================================================= */
 @media (max-width: 639px) {
-  #NavigationBar > div,
-  #app > div:first-child:has(#logo) > div {
+  #NavigationBar > div:has(> #logo),
+  #app > div:first-child:has(#logo) > div:has(> #logo) {
     height: 3.35rem !important;
     padding: 0 0.45rem !important;
   }
@@ -1255,17 +1265,17 @@ p[class*="Copyright"] {
     height: 24px !important;
   }
 
-  #NavigationBar > div > div:last-child,
-  #app > div:first-child:has(#logo) > div > div:last-child {
+  #NavigationBar > div:has(> #logo) > div:last-child,
+  #app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child {
     gap: 2px !important;
   }
 
-  #NavigationBar > div > div:last-child > a,
-  #NavigationBar > div > div:last-child > button,
-  #NavigationBar > div > div:last-child > .navigation-link,
-  #app > div:first-child:has(#logo) > div > div:last-child > a,
-  #app > div:first-child:has(#logo) > div > div:last-child > button,
-  #app > div:first-child:has(#logo) > div > div:last-child > .navigation-link {
+  #NavigationBar > div:has(> #logo) > div:last-child > a,
+  #NavigationBar > div:has(> #logo) > div:last-child > button,
+  #NavigationBar > div:has(> #logo) > div:last-child > .navigation-link,
+  #app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > a,
+  #app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > button,
+  #app > div:first-child:has(#logo) > div:has(> #logo) > div:last-child > .navigation-link {
     padding: 0 8px !important;
     min-width: 34px !important;
     height: 36px !important;
