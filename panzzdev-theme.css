@@ -1,52 +1,94 @@
 /* =========================================================
-   PanzzDev Theme v8 — Liquid Glass + Nook-Style Layout
-   Fixed Desktop Sidebar Alignment, Mobile Overflow, Login Card,
-   StatBlocks, Anime Wallpaper (GPU layer) & Violet Scrollbar.
-   Compatible with Pterodactyl 1.15.3 + Blueprint (zero rebuild)
+   PanzzDev Theme v9 — Liquid Glass (Dark + Violet)
+   Cohesive Admin Panel (AdminLTE 2 + Bootstrap 3 + Select2
+   + SweetAlert) & ALL Client Panel Menu Views (Dashboard,
+   Sidebar, Console, Files, Editor, Databases, Schedules,
+   Users, Backups, Network, Startup, Settings, Activity,
+   Account, Search Modal, Dialogs, Auth / Login).
+   Compatible with Pterodactyl 1.15.x + Blueprint (zero rebuild)
    ========================================================= */
+
 :root {
   --pz-bg: #08080f;
-  --pz-glass: rgba(18, 16, 30, 0.46);
-  --pz-glass-card: rgba(18, 16, 30, 0.52);
-  --pz-glass-strong: rgba(14, 12, 24, 0.74);
-  --pz-glass-hover: rgba(30, 26, 50, 0.60);
-  --pz-glass-input: rgba(8, 7, 15, 0.56);
-  --pz-console-bg: rgba(8, 8, 14, 0.90);
+  --pz-glass: rgba(16, 14, 28, 0.50);
+  --pz-glass-card: rgba(16, 14, 28, 0.56);
+  --pz-glass-elevated: rgba(20, 17, 36, 0.72);
+  --pz-glass-strong: rgba(12, 10, 22, 0.82);
+  --pz-glass-hover: rgba(32, 27, 54, 0.64);
+  --pz-glass-soft: rgba(255, 255, 255, 0.045);
+  --pz-glass-input: rgba(8, 7, 16, 0.60);
+  --pz-console-bg: rgba(7, 7, 14, 0.92);
 
   /* Specular glass borders */
-  --pz-border: rgba(255, 255, 255, 0.12);
-  --pz-border-top: rgba(255, 255, 255, 0.20);
+  --pz-border: rgba(255, 255, 255, 0.11);
+  --pz-border-soft: rgba(255, 255, 255, 0.07);
+  --pz-border-top: rgba(255, 255, 255, 0.19);
   --pz-border-hover: rgba(196, 181, 253, 0.42);
 
   /* Signature Violet Accent */
   --pz-accent: #8b5cf6;
   --pz-accent-hover: #7c3aed;
+  --pz-accent-light: #c4b5fd;
   --pz-accent-soft: rgba(139, 92, 246, 0.22);
+  --pz-accent-softer: rgba(139, 92, 246, 0.12);
   --pz-accent-border: rgba(196, 181, 253, 0.34);
-  --pz-accent-ring: rgba(139, 92, 246, 0.28);
+  --pz-accent-ring: rgba(139, 92, 246, 0.30);
+
+  /* Semantic Accents */
+  --pz-success: #10b981;
+  --pz-success-soft: rgba(16, 185, 129, 0.18);
+  --pz-success-border: rgba(52, 211, 153, 0.34);
+  --pz-warning: #f59e0b;
+  --pz-warning-soft: rgba(245, 158, 11, 0.18);
+  --pz-warning-border: rgba(251, 191, 36, 0.34);
+  --pz-danger: #f43f5e;
+  --pz-danger-soft: rgba(244, 63, 94, 0.18);
+  --pz-danger-border: rgba(251, 113, 133, 0.34);
+  --pz-info: #38bdf8;
+  --pz-info-soft: rgba(56, 189, 248, 0.18);
+  --pz-info-border: rgba(125, 211, 252, 0.34);
 
   /* Typography */
   --pz-text: #f3f1fc;
+  --pz-text-soft: #d7d2e8;
   --pz-text-muted: #aba5c2;
-  --pz-text-subtle: #827b9b;
+  --pz-text-subtle: #8d86a8;
 
   /* Deliberate Radius Scale */
+  --pz-r-xs: 8px;
   --pz-r-sm: 10px;
   --pz-r-md: 16px;
   --pz-r-lg: 22px;
 
-  /* Desktop Layout Metrics */
+  /* Desktop Shell Metrics */
   --pz-shell-max: 1440px;
   --pz-shell-pad: 1.25rem;
+  --pz-nav-h: 3.6rem;
+  --pz-nav-top: 0.85rem;
+  --pz-shell-gap: 0.9rem;
   --pz-sidebar-w: 228px;
   --pz-sidebar-gap: 1.25rem;
 
-  /* Blur (thick iOS Liquid Glass) */
+  /* AdminLTE Metrics */
+  --pz-admin-header-h: 52px;
+  --pz-admin-sidebar-w: 232px;
+
+  /* Glass Blur */
   --pz-blur: blur(18px) saturate(150%);
   --pz-blur-nav: blur(22px) saturate(165%);
+  --pz-blur-modal: blur(26px) saturate(165%);
+  --pz-shadow-card:
+    inset 0 1px 0 var(--pz-border-top),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    0 12px 32px rgba(0, 0, 0, 0.28);
+  --pz-shadow-pop:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 24px 64px rgba(0, 0, 0, 0.56);
 }
 
-/* ---------- Anime Wallpaper Backdrop (GPU-composited) ---------- */
+/* =========================================================
+   BASE & ANIME WALLPAPER BACKDROP (GPU-composited)
+   ========================================================= */
 html {
   background-color: var(--pz-bg) !important;
   color: var(--pz-text) !important;
@@ -71,9 +113,9 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #08080f;
+  background-color: var(--pz-bg);
   background-image:
-    linear-gradient(180deg, rgba(10, 9, 20, 0.42) 0%, rgba(10, 9, 20, 0.58) 55%, rgba(8, 8, 15, 0.76) 100%),
+    linear-gradient(180deg, rgba(10, 9, 22, 0.46) 0%, rgba(10, 9, 22, 0.62) 55%, rgba(8, 8, 16, 0.80) 100%),
     url("/images/bg-anime.jpg?v=3");
   background-size: cover;
   background-position: center center;
@@ -90,65 +132,88 @@ body::before {
 code, pre,
 span[class*="font-mono"],
 p[class*="text-xs"],
-p[class*="text-sm"] {
+p[class*="text-sm"],
+.table td {
   font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.38);
-  color: #fff;
+  background: rgba(139, 92, 246, 0.42);
+  color: #ffffff;
 }
 
 /* ---------- Sleek Violet Glass Scrollbar ---------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(167, 139, 250, 0.65) rgba(14, 12, 26, 0.40);
+  scrollbar-color: rgba(167, 139, 250, 0.62) rgba(14, 12, 26, 0.36);
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 10px !important;
+  height: 10px !important;
+  background: transparent !important;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(14, 12, 26, 0.40);
-  border-radius: 999px;
+  background: rgba(14, 12, 26, 0.36) !important;
+  border-radius: 999px !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(167, 139, 250, 0.80), rgba(124, 58, 237, 0.85));
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
+::-webkit-scrollbar-track-piece {
+  margin: 2px 0 !important;
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.78), rgba(124, 58, 237, 0.86)) !important;
+  border-radius: 999px !important;
+  -webkit-border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
   min-height: 36px;
   min-width: 36px;
 }
 
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.78), rgba(124, 58, 237, 0.86)) !important;
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(196, 181, 253, 0.95), rgba(139, 92, 246, 0.98));
-  background-clip: content-box;
+  background: linear-gradient(180deg, rgba(196, 181, 253, 0.94), rgba(139, 92, 246, 0.98)) !important;
+  background-clip: content-box !important;
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: #c4b5fd;
-  background-clip: content-box;
+  background: #c4b5fd !important;
+  background-clip: content-box !important;
 }
 
 ::-webkit-scrollbar-corner {
-  background: transparent;
+  background: transparent !important;
 }
 
 #SubNavigation::-webkit-scrollbar,
 #NavigationBar::-webkit-scrollbar {
-  height: 5px;
-  width: 5px;
+  width: 5px !important;
+  height: 5px !important;
+}
+
+/* ---------- Top Progress Loading Bar ---------- */
+div[class*="ProgressBar__BarFill"] {
+  background: linear-gradient(90deg, #8b5cf6, #c4b5fd) !important;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.72) !important;
 }
 
 /* =========================================================
-   TOP FLOATING LIQUID GLASS NAVBAR (#NavigationBar)
+   CLIENT PANEL — TOP LIQUID GLASS NAVBAR
+   Supports Blueprint (#NavigationBar) & Vanilla Pterodactyl
    ========================================================= */
-#NavigationBar {
-  background: rgba(15, 13, 25, 0.54) !important;
+#NavigationBar,
+#app > div:first-child:has(#logo) {
+  background: rgba(15, 13, 25, 0.58) !important;
   backdrop-filter: var(--pz-blur-nav) !important;
   -webkit-backdrop-filter: var(--pz-blur-nav) !important;
   border-bottom: 1px solid var(--pz-border) !important;
@@ -159,192 +224,249 @@ p[class*="text-sm"] {
   top: 0;
   z-index: 40;
   overflow-x: auto !important;
+  overflow-y: hidden !important;
 }
 
-#NavigationBar > div {
+#NavigationBar > div,
+#app > div:first-child:has(#logo) > div {
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
-  height: 3.6rem !important;
+  height: var(--pz-nav-h) !important;
   padding: 0 0.75rem !important;
   box-sizing: border-box !important;
 }
 
-#NavigationBar #logo {
+#NavigationBar #logo,
+#app > div:first-child:has(#logo) #logo {
   flex: 1 1 auto !important;
   min-width: 0 !important;
 }
 
-#NavigationBar #logo a {
+#NavigationBar #logo a,
+#app > div:first-child:has(#logo) #logo a {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 9px;
+  gap: 10px;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
   color: #f8f7ff !important;
   font-weight: 700 !important;
-  font-size: 1.2rem !important;
+  font-size: 1.18rem !important;
   letter-spacing: -0.025em !important;
-  padding: 0 0.5rem !important;
+  padding: 0.35rem 0.5rem !important;
   white-space: nowrap !important;
+  text-decoration: none !important;
+  transition: opacity 0.15s ease !important;
 }
 
-#NavigationBar #logo a::before {
+#NavigationBar #logo a:hover,
+#app > div:first-child:has(#logo) #logo a:hover {
+  opacity: 0.92;
+}
+
+#NavigationBar #logo a::before,
+#app > div:first-child:has(#logo) #logo a::before {
   content: "";
   display: inline-block;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   background: url("/favicon-panzzdev.svg?v=2") center / contain no-repeat;
-  border-radius: 7px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.32);
 }
 
-/* Clean rounded icon buttons (remove default bg-black & cyan underline) */
-#NavigationBar > div > div:last-child {
+/* Clean rounded icon buttons */
+#NavigationBar > div > div:last-child,
+#app > div:first-child:has(#logo) > div > div:last-child {
   display: flex !important;
   align-items: center !important;
   gap: 4px !important;
   flex-shrink: 0 !important;
+  height: 100% !important;
 }
 
 #NavigationBar > div > div:last-child > a,
 #NavigationBar > div > div:last-child > button,
-#NavigationBar > div > div:last-child > .navigation-link {
+#NavigationBar > div > div:last-child > .navigation-link,
+#app > div:first-child:has(#logo) > div > div:last-child > a,
+#app > div:first-child:has(#logo) > div > div:last-child > button,
+#app > div:first-child:has(#logo) > div > div:last-child > .navigation-link {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   height: 38px !important;
-  padding: 0 13px !important;
+  min-width: 38px !important;
+  padding: 0 12px !important;
   border-radius: 10px !important;
-  color: #d7d2e8 !important;
+  color: var(--pz-text-soft) !important;
   background: transparent !important;
+  border: 1px solid transparent !important;
   box-shadow: none !important;
-  transition: background-color 0.15s ease, color 0.15s ease !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
 
 #NavigationBar > div > div:last-child > a:hover,
 #NavigationBar > div > div:last-child > button:hover,
-#NavigationBar > div > div:last-child > .navigation-link:hover {
+#NavigationBar > div > div:last-child > .navigation-link:hover,
+#app > div:first-child:has(#logo) > div > div:last-child > a:hover,
+#app > div:first-child:has(#logo) > div > div:last-child > button:hover,
+#app > div:first-child:has(#logo) > div > div:last-child > .navigation-link:hover {
   background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
 
-#NavigationBar > div > div:last-child > a.active {
+#NavigationBar > div > div:last-child > a.active,
+#app > div:first-child:has(#logo) > div > div:last-child > a.active {
   background: var(--pz-accent-soft) !important;
+  border-color: var(--pz-accent-border) !important;
   color: #ede9fe !important;
-  box-shadow: inset 0 0 0 1px var(--pz-accent-border) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Circular Avatar inside navbar */
+#NavigationBar > div > div:last-child img,
+#app > div:first-child:has(#logo) > div > div:last-child img {
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1.5px rgba(196, 181, 253, 0.45) !important;
 }
 
 @media (min-width: 1024px) {
-  #NavigationBar {
+  #NavigationBar,
+  #app > div:first-child:has(#logo) {
     width: calc(100% - (var(--pz-shell-pad) * 2)) !important;
     max-width: var(--pz-shell-max) !important;
-    margin: 0.85rem auto 0 !important;
-    top: 0.85rem;
+    margin: var(--pz-nav-top) auto 0 !important;
+    top: var(--pz-nav-top);
     border: 1px solid var(--pz-border) !important;
     border-radius: 16px !important;
   }
 
-  #NavigationBar > div {
+  #NavigationBar > div,
+  #app > div:first-child:has(#logo) > div {
     max-width: none !important;
     padding: 0 1.25rem !important;
   }
 }
 
 /* =========================================================
-   NOOK-STYLE SIDEBAR (#SubNavigation) — DESKTOP & MOBILE
+   CLIENT PANEL — SUB-NAVIGATION (SIDEBAR / MOBILE PILL BAR)
+   Supports Blueprint (#SubNavigation) & Vanilla styled-comp
    ========================================================= */
-/* Mobile / Tablet (< 1024px): clean floating horizontal pill strip */
-#SubNavigation {
+#SubNavigation,
+div[class*="SubNavigation"] {
   margin: 0.65rem 0.75rem 0 !important;
   border-radius: 14px !important;
-  background: rgba(16, 14, 28, 0.50) !important;
+  background: rgba(16, 14, 28, 0.54) !important;
   backdrop-filter: var(--pz-blur) !important;
   -webkit-backdrop-filter: var(--pz-blur) !important;
   border: 1px solid var(--pz-border) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 var(--pz-border-top),
     0 8px 24px rgba(0, 0, 0, 0.24) !important;
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
 }
 
-#SubNavigation > div {
+#SubNavigation > div,
+div[class*="SubNavigation"] > div {
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
-  padding: 0.45rem 0.55rem !important;
+  gap: 5px !important;
+  padding: 0.42rem 0.52rem !important;
   max-width: none !important;
   margin: 0 !important;
 }
 
 #SubNavigation > div > a,
-#SubNavigation > div > div {
-  margin-left: 0 !important;
-  padding: 0.48rem 0.85rem !important;
+#SubNavigation > div > div,
+div[class*="SubNavigation"] > div > a,
+div[class*="SubNavigation"] > div > div {
+  margin: 0 !important;
+  padding: 0.46rem 0.85rem !important;
   border-radius: 10px !important;
   color: #c9c3de !important;
   font-size: 0.84rem !important;
   font-weight: 500 !important;
+  line-height: 1.3 !important;
   white-space: nowrap !important;
+  text-decoration: none !important;
   box-shadow: none !important;
+  background: transparent !important;
   border: 1px solid transparent !important;
-  transition: all 0.15s ease !important;
+  transform: none !important;
+  overflow: visible !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
 }
 
-#SubNavigation > div > a:hover {
+#SubNavigation > div > a:hover,
+div[class*="SubNavigation"] > div > a:hover {
   background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
+  box-shadow: none !important;
 }
 
 #SubNavigation > div > a.active,
-#SubNavigation > div > a:active {
+#SubNavigation > div > a:active,
+div[class*="SubNavigation"] > div > a.active,
+div[class*="SubNavigation"] > div > a:active {
   background: var(--pz-accent-soft) !important;
   border-color: var(--pz-accent-border) !important;
   color: #f5f3ff !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-/* Desktop (>= 1024px): Fixed Floating Left Sidebar aligned with Navbar shell */
+/* Desktop (>= 1024px): Floating Left Sidebar aligned to Navbar & Content */
 @media (min-width: 1024px) {
-  #SubNavigation {
+  #SubNavigation,
+  div[class*="SubNavigation"] {
     position: fixed !important;
-    top: 5.35rem !important;
-    left: max(var(--pz-shell-pad), calc((100vw - var(--pz-shell-max)) / 2)) !important;
+    top: calc(var(--pz-nav-top) + var(--pz-nav-h) + var(--pz-shell-gap)) !important;
+    left: max(var(--pz-shell-pad), calc((100% - var(--pz-shell-max)) / 2)) !important;
     width: var(--pz-sidebar-w) !important;
-    max-height: calc(100vh - 6.45rem) !important;
+    max-height: calc(100vh - (var(--pz-nav-top) + var(--pz-nav-h) + var(--pz-shell-gap) + 1.25rem)) !important;
     margin: 0 !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     border: 1px solid var(--pz-border) !important;
     border-radius: 18px !important;
-    background: rgba(16, 14, 28, 0.52) !important;
+    background: rgba(16, 14, 28, 0.56) !important;
     box-shadow:
       inset 0 1px 0 var(--pz-border-top),
       0 18px 42px rgba(0, 0, 0, 0.34) !important;
     z-index: 30;
   }
 
-  #SubNavigation::before {
+  #SubNavigation::before,
+  div[class*="SubNavigation"]::before {
     content: "NAVIGATION";
     display: block;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--pz-text-subtle);
-    padding: 0.95rem 1.05rem 0.35rem;
+    padding: 0.95rem 1.05rem 0.4rem;
   }
 
-  #SubNavigation > div {
+  #SubNavigation > div,
+  div[class*="SubNavigation"] > div {
     flex-direction: column !important;
     align-items: stretch !important;
-    padding: 0.35rem 0.6rem 0.8rem !important;
+    padding: 0.25rem 0.6rem 0.8rem !important;
     gap: 3px !important;
   }
 
   #SubNavigation > div > a,
-  #SubNavigation > div > div {
+  #SubNavigation > div > div,
+  div[class*="SubNavigation"] > div > a,
+  div[class*="SubNavigation"] > div > div {
     display: flex !important;
     align-items: center !important;
+    gap: 8px !important;
     width: 100% !important;
     padding: 0.6rem 0.9rem !important;
     font-size: 0.875rem !important;
@@ -352,20 +474,42 @@ p[class*="text-sm"] {
     box-sizing: border-box !important;
   }
 
-  #SubNavigation > div > a:hover {
-    transform: translateX(2px);
+  #SubNavigation > div > a:hover,
+  div[class*="SubNavigation"] > div > a:hover {
+    transform: translateX(2px) !important;
   }
 
-  #SubNavigation > div > a.active {
+  #SubNavigation > div > a.active,
+  div[class*="SubNavigation"] > div > a.active {
     background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.10)) !important;
     border-color: var(--pz-accent-border) !important;
     color: #f5f3ff !important;
   }
 
-  /* Shift sibling ContentContainers cleanly using margins (NO inner padding squish!) */
-  #app #SubNavigation ~ div {
-    margin-left: calc(max(var(--pz-shell-pad), (100vw - var(--pz-shell-max)) / 2) + var(--pz-sidebar-w) + var(--pz-sidebar-gap)) !important;
-    margin-right: max(var(--pz-shell-pad), calc((100vw - var(--pz-shell-max)) / 2)) !important;
+  /* Subtle separator & label for root-admin link back to Admin Panel */
+  #SubNavigation > div > a[href^="/admin/servers/view/"],
+  div[class*="SubNavigation"] > div > a[href^="/admin/servers/view/"] {
+    margin-top: 0.5rem !important;
+    padding-top: 0.65rem !important;
+    border-top: 1px solid var(--pz-border-soft) !important;
+    border-radius: 0 0 10px 10px !important;
+    color: var(--pz-accent-light) !important;
+    font-size: 0.82rem !important;
+  }
+
+  #SubNavigation > div > a[href^="/admin/servers/view/"]::after,
+  div[class*="SubNavigation"] > div > a[href^="/admin/servers/view/"]::after {
+    content: "Manage in Admin";
+    font-weight: 500;
+  }
+
+  /* Shift content & footer containers cleanly to the right of sidebar */
+  #app #SubNavigation ~ div[class*="ContentContainer"],
+  #app div[class*="SubNavigation"] ~ div[class*="ContentContainer"],
+  #app #SubNavigation ~ div:not([class*="SpinnerOverlay"]),
+  #app div[class*="SubNavigation"] ~ div:not([class*="SpinnerOverlay"]) {
+    margin-left: calc(max(var(--pz-shell-pad), (100% - var(--pz-shell-max)) / 2) + var(--pz-sidebar-w) + var(--pz-sidebar-gap)) !important;
+    margin-right: max(var(--pz-shell-pad), calc((100% - var(--pz-shell-max)) / 2)) !important;
     width: auto !important;
     max-width: none !important;
     padding-left: 0 !important;
@@ -373,8 +517,14 @@ p[class*="text-sm"] {
     box-sizing: border-box !important;
   }
 
-  /* Dashboard (no sidebar): match the exact navbar max width neatly */
-  #app:not(:has(#SubNavigation)) div[class*="ContentContainer"] {
+  /* Match exact top baseline between floating sidebar and main content */
+  #app #SubNavigation ~ div[class*="ContentContainer"]:first-of-type,
+  #app div[class*="SubNavigation"] ~ div[class*="ContentContainer"]:first-of-type {
+    margin-top: var(--pz-shell-gap) !important;
+  }
+
+  /* Dashboard (no sidebar): match navbar exact width & centered alignment */
+  #app:not(:has(#SubNavigation)):not(:has(div[class*="SubNavigation"])) div[class*="ContentContainer"] {
     max-width: var(--pz-shell-max) !important;
     width: calc(100% - (var(--pz-shell-pad) * 2)) !important;
     margin-left: auto !important;
@@ -383,44 +533,78 @@ p[class*="text-sm"] {
     padding-right: 0 !important;
   }
 
-  /* Tighter top gap under floating navbar */
-  #app #NavigationBar ~ div[class*="ContentContainer"] {
-    margin-top: 1.5rem !important;
+  #app:not(:has(#SubNavigation)):not(:has(div[class*="SubNavigation"])) div[class*="ContentContainer"]:first-of-type {
+    margin-top: 1.35rem !important;
   }
 }
 
 /* =========================================================
-   NOOK-STYLE MODERN SERVER CARDS (ServerRow)
+   CLIENT PANEL — GLASS CARDS & NOOK-STYLE SERVER ROWS
+   Strictly scoped so menu/file/admin links are never polluted
    ========================================================= */
 div[class*="GreyRowBox"],
 div[class*="ContentBox"],
 div[class*="TitledGreyBox"],
-a[class*="ServerRow"] {
+a[class*="ServerRow"],
+a[class*="StatusIndicatorBox"] {
   background: var(--pz-glass-card) !important;
   backdrop-filter: var(--pz-blur) !important;
   -webkit-backdrop-filter: var(--pz-blur) !important;
   border: 1px solid var(--pz-border) !important;
   border-radius: var(--pz-r-md) !important;
-  box-shadow:
-    inset 0 1px 0 var(--pz-border-top),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
-    0 12px 32px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: var(--pz-shadow-card) !important;
 }
 
-/* Server card spacing & left status stripe */
-a[href^="/server/"] {
-  position: relative;
-  padding: 1rem 1.25rem 1rem 1.45rem !important;
+div[class*="GreyRowBox"] {
+  transition: background-color 0.16s ease, border-color 0.16s ease !important;
+}
+
+div[class*="GreyRowBox"]:hover {
+  border-color: var(--pz-border-hover) !important;
+}
+
+/* Card header inside TitledGreyBox */
+div[class*="TitledGreyBox"] > div:first-child {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-bottom: 1px solid var(--pz-border-soft) !important;
+  border-top-left-radius: calc(var(--pz-r-md) - 1px) !important;
+  border-top-right-radius: calc(var(--pz-r-md) - 1px) !important;
+}
+
+/* Prevent double-blur nesting inside glass boxes */
+div[class*="ContentBox"] div[class*="GreyRowBox"],
+div[class*="TitledGreyBox"] div[class*="GreyRowBox"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--pz-glass-soft) !important;
+  box-shadow: none !important;
+}
+
+/* Neutral Tailwind icon circles inside GreyRowBox (Backups, DBs, Users, Schedules, etc.) */
+div[class*="GreyRowBox"] .icon {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ddd6fe !important;
+}
+
+/* Dashboard Server Cards ONLY */
+a[class*="ServerRow"],
+a[class*="StatusIndicatorBox"] {
+  position: relative !important;
+  padding: 1.05rem 1.25rem 1.05rem 1.5rem !important;
   margin-top: 0.75rem !important;
   overflow: hidden !important;
+  text-decoration: none !important;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease !important;
 }
 
-a[href^="/server/"]:first-of-type {
+a[class*="ServerRow"]:first-of-type,
+a[class*="StatusIndicatorBox"]:first-of-type {
   margin-top: 0 !important;
 }
 
-a[href^="/server/"]:hover {
+a[class*="ServerRow"]:hover,
+a[class*="StatusIndicatorBox"]:hover {
   background: var(--pz-glass-hover) !important;
   border-color: var(--pz-border-hover) !important;
   transform: translateY(-2px);
@@ -429,8 +613,9 @@ a[href^="/server/"]:hover {
     0 16px 38px rgba(0, 0, 0, 0.36) !important;
 }
 
-/* Move server card .status-bar to crisp left edge */
-a[href^="/server/"] .status-bar {
+/* Move server card .status-bar to crisp glowing left edge */
+a[class*="ServerRow"] .status-bar,
+a[class*="StatusIndicatorBox"] .status-bar {
   left: 0 !important;
   right: auto !important;
   top: 12px !important;
@@ -439,13 +624,29 @@ a[href^="/server/"] .status-bar {
   width: 4px !important;
   margin: 0 !important;
   border-radius: 0 999px 999px 0 !important;
-  opacity: 0.92 !important;
+  opacity: 0.94 !important;
+}
+
+a[class*="ServerRow"] .status-bar.bg-green-500,
+a[class*="StatusIndicatorBox"] .status-bar.bg-green-500 {
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
+}
+
+a[class*="ServerRow"] .status-bar.bg-yellow-500,
+a[class*="StatusIndicatorBox"] .status-bar.bg-yellow-500 {
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.65);
+}
+
+a[class*="ServerRow"] .status-bar.bg-red-500,
+a[class*="StatusIndicatorBox"] .status-bar.bg-red-500 {
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.60);
 }
 
 /* Crisp frosted server icon badge */
-a[href^="/server/"] .icon {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+a[class*="ServerRow"] .icon,
+a[class*="StatusIndicatorBox"] .icon {
+  background: rgba(139, 92, 246, 0.14) !important;
+  border: 1px solid rgba(196, 181, 253, 0.22) !important;
   border-radius: 12px !important;
   width: 42px !important;
   height: 42px !important;
@@ -457,36 +658,357 @@ a[href^="/server/"] .icon {
   flex-shrink: 0 !important;
 }
 
-/* Stat blocks in Server Console (CPU, Memory, Disk, Address, Uptime) */
-div[class*="stat_block"] {
+/* Readable "of X" limit captions on ServerRow (upstream uses dark text-neutral-600) */
+a[class*="ServerRow"] p[class*="text-neutral-600"],
+a[class*="StatusIndicatorBox"] p[class*="text-neutral-600"],
+a[class*="ServerRow"] p[class*="text-xs"],
+a[class*="StatusIndicatorBox"] p[class*="text-xs"] {
+  color: var(--pz-text-subtle) !important;
+}
+
+/* Status pills inside ServerRow */
+a[class*="ServerRow"] span.bg-red-500,
+a[class*="StatusIndicatorBox"] span.bg-red-500 {
+  background: var(--pz-danger-soft) !important;
+  border: 1px solid var(--pz-danger-border) !important;
+  color: #fecdd3 !important;
+  border-radius: 999px !important;
+  padding: 0.25rem 0.65rem !important;
+}
+
+a[class*="ServerRow"] span.bg-yellow-500,
+a[class*="StatusIndicatorBox"] span.bg-yellow-500 {
+  background: var(--pz-warning-soft) !important;
+  border: 1px solid var(--pz-warning-border) !important;
+  color: #fde68a !important;
+  border-radius: 999px !important;
+  padding: 0.25rem 0.65rem !important;
+}
+
+a[class*="ServerRow"] span.bg-neutral-500,
+a[class*="StatusIndicatorBox"] span.bg-neutral-500 {
+  background: var(--pz-accent-soft) !important;
+  border: 1px solid var(--pz-accent-border) !important;
+  color: #ede9fe !important;
+  border-radius: 999px !important;
+  padding: 0.25rem 0.65rem !important;
+}
+
+/* =========================================================
+   SERVER CONSOLE — TERMINAL, STAT BLOCKS & CHARTS
+   Selectors work with BOTH production hashed CSS modules
+   and dev builds.
+   ========================================================= */
+/* StatBlocks (Address, Uptime, CPU, Memory, Disk, Network) */
+div[class*="stat_block"],
+div.grid.grid-cols-6 > div.bg-gray-600 {
   background: var(--pz-glass-card) !important;
   backdrop-filter: var(--pz-blur) !important;
   -webkit-backdrop-filter: var(--pz-blur) !important;
   border: 1px solid var(--pz-border) !important;
   border-radius: var(--pz-r-md) !important;
-  box-shadow:
-    inset 0 1px 0 var(--pz-border-top),
-    0 10px 26px rgba(0, 0, 0, 0.24) !important;
+  box-shadow: var(--pz-shadow-card) !important;
+  overflow: hidden !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease !important;
 }
 
-/* Card Header inside TitledGreyBox */
-div[class*="TitledGreyBox"] > div:first-child {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-top-left-radius: calc(var(--pz-r-md) - 1px) !important;
-  border-top-right-radius: calc(var(--pz-r-md) - 1px) !important;
+div[class*="stat_block"]:hover,
+div.grid.grid-cols-6 > div.bg-gray-600:hover {
+  border-color: var(--pz-border-hover) !important;
 }
 
-/* Prevent double-blur nesting inside already-glass boxes */
-div[class*="ContentBox"] div[class*="GreyRowBox"],
-div[class*="TitledGreyBox"] div[class*="GreyRowBox"] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: rgba(255, 255, 255, 0.04) !important;
+div.grid.grid-cols-6 > div.bg-gray-600 > div.bg-gray-700:not([class*="absolute"]) {
+  background: rgba(139, 92, 246, 0.16) !important;
+  border: 1px solid rgba(196, 181, 253, 0.22) !important;
+  border-radius: 11px !important;
+}
+
+div.grid.grid-cols-6 > div.bg-gray-600 > div.bg-red-500:not([class*="absolute"]) {
+  background: var(--pz-danger-soft) !important;
+  border: 1px solid var(--pz-danger-border) !important;
+  border-radius: 11px !important;
+}
+
+div.grid.grid-cols-6 > div.bg-gray-600 > div.bg-yellow-500:not([class*="absolute"]) {
+  background: var(--pz-warning-soft) !important;
+  border: 1px solid var(--pz-warning-border) !important;
+  border-radius: 11px !important;
+}
+
+/* StatGraphs Chart Cards (CPU / Memory / Network) */
+div[class*="chart_container"],
+div[class*="md:grid-cols-3"] > div.group.bg-gray-600 {
+  background: var(--pz-glass-card) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+  border-radius: var(--pz-r-md) !important;
+  box-shadow: var(--pz-shadow-card) !important;
+  overflow: hidden !important;
+}
+
+div[class*="md:grid-cols-3"] > div.group.bg-gray-600 > div:first-child {
+  border-bottom: 1px solid var(--pz-border-soft) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  padding: 0.65rem 1rem !important;
+}
+
+/* Terminal Container & Command Input */
+div.relative:has(input[aria-label="Console command input."]) > div:first-of-type,
+div.relative:has(.xterm) > div:first-of-type:not([class*="SpinnerOverlay"]) {
+  background: var(--pz-console-bg) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-bottom: none !important;
+  border-radius: var(--pz-r-md) var(--pz-r-md) 0 0 !important;
+  box-shadow: var(--pz-shadow-card) !important;
+  overflow: hidden !important;
+}
+
+div.relative:has(.xterm):not(:has(input[aria-label="Console command input."])) > div:first-of-type:not([class*="SpinnerOverlay"]) {
+  border-bottom: 1px solid var(--pz-border) !important;
+  border-radius: var(--pz-r-md) !important;
+}
+
+.xterm,
+.xterm-viewport,
+.xterm-screen {
+  background-color: transparent !important;
+  border-radius: 10px !important;
+}
+
+input[aria-label="Console command input."] {
+  background: rgba(12, 10, 22, 0.88) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-top: 1px solid var(--pz-border-soft) !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 0 var(--pz-r-md) var(--pz-r-md) !important;
+  color: #f8f7ff !important;
   box-shadow: none !important;
+  padding-top: 0.68rem !important;
+  padding-bottom: 0.68rem !important;
+  padding-left: 2.5rem !important;
 }
 
-/* Neutral Tailwind surface remap */
+input[aria-label="Console command input."]:focus {
+  border-color: var(--pz-border) !important;
+  border-bottom-color: var(--pz-accent) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* =========================================================
+   FILE MANAGER, DROPDOWN MENUS & CODEMIRROR EDITOR
+   ========================================================= */
+/* File rows inside File Manager */
+div[class*="ContentContainer"] div:has(> a[href*="/files#"]),
+div[class*="ContentContainer"] div:has(> a[href*="/files/edit#"]),
+div[class*="file_row"] {
+  background: var(--pz-glass-card) !important;
+  border: 1px solid var(--pz-border-soft) !important;
+  border-radius: 10px !important;
+  margin-bottom: 4px !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+div[class*="ContentContainer"] div:has(> a[href*="/files#"]):hover,
+div[class*="ContentContainer"] div:has(> a[href*="/files/edit#"]):hover,
+div[class*="file_row"]:hover {
+  background: var(--pz-glass-hover) !important;
+  border-color: var(--pz-border-hover) !important;
+}
+
+/* Protect file links & "New File" button inside File Manager */
+a[href*="/files#"],
+a[href*="/files/edit#"],
+a[href*="/files/new"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Folder / File icon tint */
+div[class*="ContentContainer"] div:has(> a[href*="/files#"]) svg.fa-folder {
+  color: #c4b5fd !important;
+}
+
+/* DropdownMenu Popover (replaces bright white bg-white menu!) */
+div[style*="width: 12rem"].bg-white,
+div[style*="width:12rem"].bg-white {
+  background: var(--pz-glass-strong) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  color: var(--pz-text) !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+  padding: 6px !important;
+  z-index: 60 !important;
+}
+
+button[class*="DropdownButtonRow"] {
+  color: var(--pz-text-soft) !important;
+  border-radius: 8px !important;
+  font-size: 0.85rem !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  justify-content: flex-start !important;
+  padding: 0.48rem 0.7rem !important;
+}
+
+button[class*="DropdownButtonRow"]:hover {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #ffffff !important;
+}
+
+button[class*="DropdownButtonRow"]:hover svg.text-red-700,
+button[class*="DropdownButtonRow"].text-red-700:hover {
+  background: var(--pz-danger-soft) !important;
+  color: #fecdd3 !important;
+}
+
+/* CodeMirror Editor */
+.CodeMirror {
+  background: var(--pz-console-bg) !important;
+  color: var(--pz-text) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: var(--pz-r-md) !important;
+  box-shadow: var(--pz-shadow-card) !important;
+}
+
+.CodeMirror-gutters {
+  background: rgba(14, 12, 26, 0.90) !important;
+  border-right: 1px solid var(--pz-border-soft) !important;
+}
+
+.CodeMirror-linenumber {
+  color: var(--pz-text-subtle) !important;
+}
+
+.CodeMirror-activeline-background {
+  background: rgba(139, 92, 246, 0.10) !important;
+}
+
+.CodeMirror-selected {
+  background: rgba(139, 92, 246, 0.28) !important;
+}
+
+/* Mass Actions Floating Bar */
+div.fixed.bottom-0.left-0.right-0 > div,
+div[class*="MassActionsBar"] {
+  background: var(--pz-glass-strong) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+}
+
+/* CopyOnClick Toast Notification */
+div.fixed.z-50.bottom-0.right-0 > div {
+  background: var(--pz-glass-strong) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid var(--pz-accent-border) !important;
+  border-radius: 12px !important;
+  color: var(--pz-text) !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+}
+
+/* =========================================================
+   CLIENT PANEL — MODALS, SEARCH, ALERTS, SWITCHES & INPUTS
+   ========================================================= */
+/* Dialog / Modal Panel */
+div[role="dialog"] > div,
+div[role="dialog"] div.bg-gray-600.rounded,
+div[class*="Modal"] > div[class*="bg-neutral"],
+div[class*="Modal"] > div[class*="bg-gray"] {
+  background: rgba(18, 15, 34, 0.88) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--pz-r-lg) !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+  --tw-ring-color: rgba(139, 92, 246, 0.18) !important;
+}
+
+/* SearchModal ServerResult Items */
+a[class*="SearchModal__ServerResult"] {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--pz-border-soft) !important;
+  border-left: 3px solid var(--pz-accent) !important;
+  border-radius: 12px !important;
+  padding: 0.9rem 1rem !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+a[class*="SearchModal__ServerResult"]:hover {
+  background: var(--pz-glass-hover) !important;
+  border-color: var(--pz-border-hover) !important;
+  border-left-color: #c4b5fd !important;
+}
+
+a[class*="SearchModal__ServerResult"] span.bg-cyan-800 {
+  background: var(--pz-accent-soft) !important;
+  border: 1px solid var(--pz-accent-border) !important;
+  color: #ede9fe !important;
+  border-radius: 999px !important;
+}
+
+/* Alerts & MessageBox */
+div[class*="MessageBox__Container"],
+div.flex.items-center.border-l-8 {
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+}
+
+div[class*="MessageBox__Container"].bg-red-600,
+div.border-l-8.border-red-500 {
+  background: rgba(127, 29, 48, 0.56) !important;
+  border-color: var(--pz-danger) !important;
+  color: #ffe4e6 !important;
+}
+
+div[class*="MessageBox__Container"].bg-yellow-600,
+div.border-l-8.border-yellow-500 {
+  background: rgba(120, 74, 15, 0.52) !important;
+  border-color: var(--pz-warning) !important;
+  color: #fef3c7 !important;
+}
+
+div[class*="MessageBox__Container"].bg-green-600 {
+  background: rgba(6, 78, 59, 0.56) !important;
+  border-color: var(--pz-success) !important;
+  color: #d1fae5 !important;
+}
+
+div[class*="MessageBox__Container"].bg-primary-600 {
+  background: rgba(76, 29, 149, 0.52) !important;
+  border-color: var(--pz-accent) !important;
+  color: #ede9fe !important;
+}
+
+/* Toggle Switches */
+div[class*="Switch__ToggleContainer"] > label {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+div[class*="Switch__ToggleContainer"] > input[type="checkbox"]:checked + label {
+  background: linear-gradient(90deg, #8b5cf6, #7c3aed) !important;
+  border-color: var(--pz-accent-border) !important;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45) !important;
+}
+
+/* Checkboxes */
+input[type="checkbox"]:checked {
+  accent-color: var(--pz-accent);
+}
+
+/* Neutral Tailwind Surface Remap */
 .bg-neutral-900,
 .bg-neutral-800,
 .bg-gray-900,
@@ -508,20 +1030,33 @@ div[class*="TitledGreyBox"] div[class*="GreyRowBox"] {
   border-color: var(--pz-border) !important;
 }
 
+/* Inline Code Chips (Client Panel) */
+code {
+  background: rgba(139, 92, 246, 0.14) !important;
+  border: 1px solid rgba(196, 181, 253, 0.22) !important;
+  color: #ddd6fe !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+}
+
+pre {
+  background: rgba(10, 9, 20, 0.78) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-soft) !important;
+  border-radius: 10px !important;
+}
+
 /* =========================================================
-   LOGIN PAGE — True Dark Liquid Glass Card + PanzzDev Logo
+   LOGIN / AUTH PAGES — Liquid Glass Card + PanzzDev Logo
    ========================================================= */
 form > div:has(img[src*="pterodactyl.svg"]) {
-  background: rgba(18, 16, 32, 0.56) !important;
-  backdrop-filter: blur(26px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  background: rgba(18, 15, 34, 0.58) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: var(--pz-r-lg) !important;
   padding: 2rem 1.75rem !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    0 28px 70px rgba(0, 0, 0, 0.52) !important;
+  box-shadow: var(--pz-shadow-pop) !important;
 }
 
 form > div:has(img[src*="pterodactyl.svg"]) label {
@@ -530,13 +1065,20 @@ form > div:has(img[src*="pterodactyl.svg"]) label {
   letter-spacing: 0.02em !important;
 }
 
-/* Replace Pterodactyl mascot with clean PanzzDev monogram */
+form > div:has(img[src*="pterodactyl.svg"]) a {
+  color: var(--pz-accent-light) !important;
+}
+
+form > div:has(img[src*="pterodactyl.svg"]) a:hover {
+  color: #ede9fe !important;
+}
+
 form > div img[src*="pterodactyl.svg"] {
   content: url("/favicon-panzzdev.svg?v=2") !important;
   width: 112px !important;
   height: 112px !important;
   border-radius: 26px !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42) !important;
+  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.34), 0 8px 20px rgba(0, 0, 0, 0.45) !important;
 }
 
 @media (min-width: 768px) {
@@ -553,8 +1095,12 @@ form > div img[src*="pterodactyl.svg"] {
   }
 }
 
-/* ---------- Buttons ---------- */
-button[class*="Button"]:not([class*="Danger"]):not([class*="Secondary"]):not(.bg-red-600):not(.bg-red-500):not(.bg-green-600):not(.bg-green-500):not(.bg-neutral-500):not(.bg-neutral-600),
+/* =========================================================
+   CLIENT BUTTONS & FORM INPUTS
+   ========================================================= */
+button[class*="Button"]:not([class*="DropdownButtonRow"]):not([class*="Danger"]):not([class*="Secondary"]):not(.bg-red-600):not(.bg-red-500):not(.bg-green-600):not(.bg-green-500):not(.bg-neutral-500):not(.bg-neutral-600):not(.bg-gray-500),
+button.bg-blue-600,
+button.bg-blue-500,
 .bg-primary-600,
 .bg-primary-500,
 .bg-blue-600,
@@ -566,12 +1112,14 @@ button[class*="Button"]:not([class*="Danger"]):not([class*="Secondary"]):not(.bg
   color: #ffffff !important;
   border-radius: var(--pz-r-sm) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 6px 18px rgba(109, 40, 217, 0.28) !important;
   transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease !important;
 }
 
-button[class*="Button"]:not([class*="Danger"]):not([class*="Secondary"]):not(.bg-red-600):not(.bg-red-500):not(.bg-green-600):not(.bg-green-500):not(.bg-neutral-500):not(.bg-neutral-600):hover,
+button[class*="Button"]:not([class*="DropdownButtonRow"]):not([class*="Danger"]):not([class*="Secondary"]):not(.bg-red-600):not(.bg-red-500):not(.bg-green-600):not(.bg-green-500):not(.bg-neutral-500):not(.bg-neutral-600):not(.bg-gray-500):hover:not(:disabled),
+button.bg-blue-600:hover:not(:disabled),
+button.bg-blue-500:hover:not(:disabled),
 .bg-primary-600:hover,
 .bg-primary-500:hover,
 .bg-blue-600:hover,
@@ -581,49 +1129,74 @@ button[class*="Button"]:not([class*="Danger"]):not([class*="Secondary"]):not(.bg
   filter: brightness(1.08);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    0 8px 24px rgba(124, 58, 237, 0.38) !important;
+    0 8px 24px rgba(124, 58, 237, 0.40) !important;
 }
 
-button.bg-green-600, button.bg-green-500 {
-  background: rgba(16, 185, 129, 0.90) !important;
+button.bg-green-600,
+button.bg-green-500 {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.92)) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: var(--pz-r-sm) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
-button.bg-red-600, button.bg-red-500 {
-  background: rgba(225, 29, 72, 0.90) !important;
+button.bg-red-600,
+button.bg-red-500 {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.92), rgba(225, 29, 72, 0.92)) !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: var(--pz-r-sm) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
 }
 
-button.bg-neutral-500, button.bg-neutral-600,
+button.bg-neutral-500,
+button.bg-neutral-600,
+button.bg-gray-500,
 button[class*="Secondary"] {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: var(--pz-text) !important;
   border-radius: var(--pz-r-sm) !important;
+  box-shadow: none !important;
 }
 
-button:active {
+button.bg-neutral-500:hover:not(:disabled),
+button.bg-neutral-600:hover:not(:disabled),
+button.bg-gray-500:hover:not(:disabled),
+button[class*="Secondary"]:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+button:disabled {
+  opacity: 0.48 !important;
+  filter: saturate(0.65) !important;
+  cursor: not-allowed !important;
+}
+
+button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
-/* ---------- Inputs ---------- */
+/* Inputs */
 input[type="text"],
 input[type="password"],
 input[type="email"],
 input[type="number"],
 input[type="search"],
+input[type="url"],
 textarea,
 select {
   background: var(--pz-glass-input) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
   color: var(--pz-text) !important;
   border-radius: var(--pz-r-sm) !important;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--pz-text-subtle) !important;
 }
 
 input:focus,
@@ -636,38 +1209,22 @@ select:focus {
   outline: none !important;
 }
 
-/* ---------- Console / Terminal (Dense for sharp readability) ---------- */
-.xterm,
-.xterm-viewport,
-.xterm-screen {
-  background-color: var(--pz-console-bg) !important;
-  border-radius: 12px !important;
-}
-
-/* Modals */
-div[role="dialog"] > div,
-div[class*="Modal"] > div[class*="bg-neutral"] {
-  background: rgba(18, 16, 32, 0.84) !important;
-  backdrop-filter: blur(24px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  border-radius: var(--pz-r-lg) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 24px 64px rgba(0, 0, 0, 0.56) !important;
-}
-
 /* Links & Muted Text */
 .text-primary-400,
 .text-primary-500,
 .text-cyan-400,
 .text-blue-400 {
-  color: #c4b5fd !important;
+  color: var(--pz-accent-light) !important;
 }
 
 .text-neutral-400,
 .text-gray-400 {
   color: var(--pz-text-muted) !important;
+}
+
+.text-neutral-500,
+.text-gray-500 {
+  color: var(--pz-text-subtle) !important;
 }
 
 footer,
@@ -676,65 +1233,71 @@ p[class*="Copyright"] {
 }
 
 /* =========================================================
-   MOBILE POLISH (< 640px) — Zero Overflow & Clean Tap Targets
+   MOBILE POLISH — CLIENT PANEL (< 640px)
    ========================================================= */
 @media (max-width: 639px) {
-  /* Navbar fits 360px phones cleanly without horizontal bleed */
-  #NavigationBar > div {
+  #NavigationBar > div,
+  #app > div:first-child:has(#logo) > div {
     height: 3.35rem !important;
     padding: 0 0.45rem !important;
   }
 
-  #NavigationBar #logo a {
+  #NavigationBar #logo a,
+  #app > div:first-child:has(#logo) #logo a {
     font-size: 1.05rem !important;
     padding: 0 0.35rem !important;
     gap: 7px !important;
   }
 
-  #NavigationBar #logo a::before {
+  #NavigationBar #logo a::before,
+  #app > div:first-child:has(#logo) #logo a::before {
     width: 24px !important;
     height: 24px !important;
   }
 
-  #NavigationBar > div > div:last-child {
+  #NavigationBar > div > div:last-child,
+  #app > div:first-child:has(#logo) > div > div:last-child {
     gap: 2px !important;
   }
 
   #NavigationBar > div > div:last-child > a,
   #NavigationBar > div > div:last-child > button,
-  #NavigationBar > div > div:last-child > .navigation-link {
-    padding: 0 9px !important;
+  #NavigationBar > div > div:last-child > .navigation-link,
+  #app > div:first-child:has(#logo) > div > div:last-child > a,
+  #app > div:first-child:has(#logo) > div > div:last-child > button,
+  #app > div:first-child:has(#logo) > div > div:last-child > .navigation-link {
+    padding: 0 8px !important;
+    min-width: 34px !important;
     height: 36px !important;
   }
 
-  /* Comfortable spacing around Login Card on phones */
   form > div:has(img[src*="pterodactyl.svg"]) {
     margin: 0 0.75rem !important;
     padding: 1.5rem 1.25rem !important;
   }
 
-  /* Clean mobile ServerRow spacing & no crowding */
-  a[href^="/server/"] {
+  a[class*="ServerRow"],
+  a[class*="StatusIndicatorBox"] {
     padding: 0.9rem 1rem 0.9rem 1.2rem !important;
   }
 
-  a[href^="/server/"] .icon {
+  a[class*="ServerRow"] .icon,
+  a[class*="StatusIndicatorBox"] .icon {
     width: 36px !important;
     height: 36px !important;
     min-width: 36px !important;
     margin-right: 0.75rem !important;
   }
 
-  /* Full-width balanced content margins */
   div[class*="ContentContainer"] {
     margin-left: 0.75rem !important;
     margin-right: 0.75rem !important;
   }
 
-  /* Crisp tap sizes */
   button[class*="Button"] {
     min-height: 40px;
   }
+
   input[type="text"],
   input[type="password"],
   input[type="email"],
@@ -747,14 +1310,18 @@ p[class*="Copyright"] {
   div[class*="ContentBox"],
   div[class*="TitledGreyBox"],
   a[class*="ServerRow"],
-  div[class*="stat_block"] {
+  a[class*="StatusIndicatorBox"],
+  div[class*="stat_block"],
+  div.grid.grid-cols-6 > div.bg-gray-600,
+  div[class*="md:grid-cols-3"] > div.group.bg-gray-600 {
     backdrop-filter: blur(12px) saturate(135%) !important;
     -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
   }
 }
 
 /* =========================================================
-   ADMIN PANEL (AdminLTE) — Floating Glass Sidebar + Cards
+   ADMIN PANEL (AdminLTE 2 + Bootstrap 3 + Select2 + Swal)
+   Cohesive Liquid Glass matching the Client Panel
    ========================================================= */
 body.skin-blue,
 body.skin-blue .wrapper,
@@ -764,114 +1331,1180 @@ body.skin-blue .right-side {
   color: var(--pz-text) !important;
 }
 
-.skin-blue .main-header .navbar,
+body.skin-blue a {
+  color: var(--pz-accent-light);
+  transition: color 0.14s ease;
+}
+
+body.skin-blue a:hover,
+body.skin-blue a:focus {
+  color: #ede9fe;
+}
+
+/* Keep button & label text crisp */
+body.skin-blue a.btn,
+body.skin-blue a.label,
+body.skin-blue .small-box-footer {
+  color: inherit;
+}
+
+/* ---------- Admin Top Header & Logo ---------- */
+.skin-blue .main-header {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28) !important;
+}
+
 .skin-blue .main-header .logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  height: var(--pz-admin-header-h) !important;
+  line-height: var(--pz-admin-header-h) !important;
+  background: rgba(15, 13, 25, 0.72) !important;
+  backdrop-filter: var(--pz-blur-nav) !important;
+  -webkit-backdrop-filter: var(--pz-blur-nav) !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+  border-right: 1px solid var(--pz-border) !important;
+  color: #f8f7ff !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: -0.02em !important;
+  padding: 0 12px !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.skin-blue .main-header .logo::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  background: url("/favicon-panzzdev.svg?v=2") center / contain no-repeat;
+  border-radius: 7px;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.30);
+}
+
+.skin-blue .main-header .logo:hover {
+  background: rgba(24, 20, 42, 0.80) !important;
+  color: #ffffff !important;
+}
+
+body.sidebar-collapse .skin-blue .main-header .logo > span {
+  display: none !important;
+}
+
+.skin-blue .main-header .navbar {
+  min-height: var(--pz-admin-header-h) !important;
   background: rgba(15, 13, 25, 0.62) !important;
   backdrop-filter: var(--pz-blur-nav) !important;
   -webkit-backdrop-filter: var(--pz-blur-nav) !important;
   border-bottom: 1px solid var(--pz-border) !important;
-  color: #f7f6ff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
-.skin-blue .main-header .logo {
-  border-right: 1px solid var(--pz-border) !important;
-  font-weight: 700 !important;
+.skin-blue .main-header .navbar .sidebar-toggle {
+  height: var(--pz-admin-header-h) !important;
+  line-height: calc(var(--pz-admin-header-h) - 30px) !important;
+  padding: 15px 16px !important;
+  color: var(--pz-text-soft) !important;
+  background: transparent !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
+.skin-blue .main-header .navbar .sidebar-toggle:hover,
+.skin-blue .main-header .navbar .sidebar-toggle:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.skin-blue .main-header .navbar .nav > li > a {
+  height: var(--pz-admin-header-h) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+  padding: 0 14px !important;
+  white-space: nowrap !important;
+  color: var(--pz-text-soft) !important;
+  background: transparent !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.skin-blue .main-header .navbar .nav > li > a:hover,
+.skin-blue .main-header .navbar .nav > li > a:focus,
+.skin-blue .main-header .navbar .nav > li > a:active {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.skin-blue .main-header .navbar .nav > li.user-menu > a .user-image {
+  float: none !important;
+  margin: 0 !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1.5px rgba(196, 181, 253, 0.45) !important;
+}
+
+/* ---------- Admin Sidebar ---------- */
 .skin-blue .main-sidebar,
 .skin-blue .left-side {
-  background: rgba(12, 11, 20, 0.66) !important;
+  padding-top: var(--pz-admin-header-h) !important;
+  background: rgba(12, 11, 22, 0.68) !important;
   backdrop-filter: var(--pz-blur) !important;
   -webkit-backdrop-filter: var(--pz-blur) !important;
   border-right: 1px solid var(--pz-border) !important;
+  box-shadow: 6px 0 30px rgba(0, 0, 0, 0.28) !important;
 }
 
-.skin-blue .sidebar-menu > li > a {
-  border-radius: 10px !important;
-  margin: 2px 8px !important;
-  border-left: none !important;
+.skin-blue .sidebar-menu {
+  padding: 6px 0 16px !important;
 }
 
 .skin-blue .sidebar-menu > li.header {
   background: transparent !important;
   color: var(--pz-text-subtle) !important;
   font-size: 10px !important;
-  letter-spacing: 0.1em !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  padding: 14px 18px 6px !important;
 }
 
-.skin-blue .sidebar-menu > li.active > a,
+.skin-blue .sidebar-menu > li > a {
+  border-radius: 10px !important;
+  margin: 2px 10px !important;
+  padding: 10px 14px !important;
+  border-left: none !important;
+  border: 1px solid transparent !important;
+  color: #c9c3de !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  background: transparent !important;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.skin-blue .sidebar-menu > li > a > .fa,
+.skin-blue .sidebar-menu > li > a > .ion {
+  width: 20px;
+  text-align: center;
+  color: var(--pz-text-subtle);
+  transition: color 0.15s ease;
+}
+
 .skin-blue .sidebar-menu > li:hover > a {
-  background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.10)) !important;
-  color: #f5f3ff !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+  transform: translateX(2px);
 }
 
+.skin-blue .sidebar-menu > li:hover > a > .fa {
+  color: var(--pz-accent-light);
+}
+
+.skin-blue .sidebar-menu > li.active > a {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.30), rgba(139, 92, 246, 0.10)) !important;
+  border-color: var(--pz-accent-border) !important;
+  color: #f5f3ff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.skin-blue .sidebar-menu > li.active > a > .fa {
+  color: var(--pz-accent-light) !important;
+}
+
+body.sidebar-collapse.sidebar-mini .sidebar-menu > li > a {
+  margin: 4px 6px !important;
+  padding: 10px 0 !important;
+  text-align: center !important;
+}
+
+body.sidebar-collapse.sidebar-mini .sidebar-menu > li:hover > a {
+  transform: none;
+}
+
+/* ---------- Admin Content Area & Breadcrumbs ---------- */
+.fixed .content-wrapper,
+.fixed .right-side {
+  padding-top: var(--pz-admin-header-h) !important;
+}
+
+.skin-blue .content-header {
+  padding: 18px 20px 6px !important;
+}
+
+.skin-blue .content-header > h1 {
+  color: #f8f7ff !important;
+  font-weight: 700 !important;
+  font-size: 1.55rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+.skin-blue .content-header > h1 > small {
+  color: var(--pz-text-muted) !important;
+  font-weight: 400 !important;
+  font-size: 0.88rem !important;
+  margin-left: 8px !important;
+}
+
+.skin-blue .content-header > .breadcrumb {
+  color: var(--pz-text-muted) !important;
+}
+
+.skin-blue .content-header > .breadcrumb > li > a {
+  color: var(--pz-accent-light) !important;
+}
+
+.skin-blue .content-header > .breadcrumb > li + li::before {
+  color: var(--pz-text-subtle) !important;
+}
+
+.skin-blue .content-header > .breadcrumb > .active {
+  color: var(--pz-text-soft) !important;
+}
+
+.skin-blue .content {
+  padding: 16px 20px 24px !important;
+}
+
+/* ---------- Admin Glass Boxes ---------- */
 .box {
-  background: rgba(18, 16, 32, 0.56) !important;
-  backdrop-filter: blur(16px) saturate(142%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(142%) !important;
+  background: var(--pz-glass-card) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
   border: 1px solid var(--pz-border) !important;
-  border-radius: 16px !important;
+  border-radius: var(--pz-r-md) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 12px 30px rgba(0, 0, 0, 0.28) !important;
+    inset 0 2px 0 rgba(196, 181, 253, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.02),
+    0 12px 32px rgba(0, 0, 0, 0.28) !important;
+  margin-bottom: 20px !important;
+  overflow: hidden;
+}
+
+.box.box-primary {
+  box-shadow: inset 0 2px 0 var(--pz-accent), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+.box.box-success {
+  box-shadow: inset 0 2px 0 var(--pz-success), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+.box.box-warning {
+  box-shadow: inset 0 2px 0 var(--pz-warning), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+.box.box-danger {
+  box-shadow: inset 0 2px 0 var(--pz-danger), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+.box.box-info {
+  box-shadow: inset 0 2px 0 var(--pz-info), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+}
+
+.box.box-default {
+  box-shadow: inset 0 1px 0 var(--pz-border-top), 0 12px 32px rgba(0, 0, 0, 0.28) !important;
 }
 
 .box-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border-bottom: 1px solid var(--pz-border-soft) !important;
   color: var(--pz-text) !important;
+  padding: 13px 16px !important;
+}
+
+.box-header.with-border {
+  border-bottom: 1px solid var(--pz-border-soft) !important;
+}
+
+.box-header > .box-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #f8f7ff !important;
+}
+
+.box-body {
+  padding: 16px !important;
+  color: var(--pz-text-soft) !important;
+}
+
+.box-body.no-padding {
+  padding: 0 !important;
 }
 
 .box-footer {
   background: rgba(255, 255, 255, 0.03) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-bottom-left-radius: 16px !important;
-  border-bottom-right-radius: 16px !important;
+  border-top: 1px solid var(--pz-border-soft) !important;
+  padding: 12px 16px !important;
+  border-bottom-left-radius: calc(var(--pz-r-md) - 1px) !important;
+  border-bottom-right-radius: calc(var(--pz-r-md) - 1px) !important;
 }
 
+/* Admin search box tool alignment */
+.box-header > .box-tools {
+  top: 8px !important;
+  right: 12px !important;
+}
+
+.box-header > .box-tools .input-group-sm .form-control {
+  height: 32px !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.box-header > .box-tools .input-group-btn > .btn,
+.box-header > .box-tools .input-group-btn > a > .btn {
+  height: 32px !important;
+  padding: 0 11px !important;
+  line-height: 30px !important;
+  white-space: nowrap !important;
+}
+
+/* Admin Small-Box Stat Tiles (Server View, Node View, etc.) */
+.small-box {
+  border-radius: 14px !important;
+  border: 1px solid var(--pz-border) !important;
+  overflow: hidden !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 22px rgba(0, 0, 0, 0.22) !important;
+  margin-bottom: 16px !important;
+}
+
+.small-box.bg-gray {
+  background: rgba(255, 255, 255, 0.055) !important;
+}
+
+.small-box.bg-blue {
+  background: rgba(139, 92, 246, 0.24) !important;
+  border-color: var(--pz-accent-border) !important;
+}
+
+.small-box.bg-yellow {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: var(--pz-warning-border) !important;
+}
+
+.small-box.bg-green {
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: var(--pz-success-border) !important;
+}
+
+.small-box.bg-red,
+.small-box.bg-maroon {
+  background: rgba(244, 63, 94, 0.22) !important;
+  border-color: var(--pz-danger-border) !important;
+}
+
+.small-box h3 {
+  color: #f8f7ff !important;
+  font-weight: 700 !important;
+  font-size: 1.55rem !important;
+}
+
+.small-box p {
+  color: var(--pz-text-muted) !important;
+  font-size: 0.86rem !important;
+}
+
+.small-box .icon {
+  color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.small-box > .small-box-footer {
+  background: rgba(0, 0, 0, 0.22) !important;
+  color: var(--pz-accent-light) !important;
+  padding: 6px 0 !important;
+  border-top: 1px solid var(--pz-border-soft) !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.small-box > .small-box-footer:hover {
+  background: rgba(139, 92, 246, 0.24) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Admin Navigation Tabs (.nav-tabs-custom) ---------- */
+.nav-tabs-custom {
+  background: var(--pz-glass-card) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  border: 1px solid var(--pz-border) !important;
+  border-radius: var(--pz-r-md) !important;
+  box-shadow: var(--pz-shadow-card) !important;
+  overflow: hidden;
+  margin-bottom: 20px !important;
+}
+
+.nav-tabs-custom > .nav-tabs {
+  background: rgba(12, 10, 22, 0.45) !important;
+  border-bottom: 1px solid var(--pz-border-soft) !important;
+  padding: 6px 8px 0 !important;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-tabs-custom > .nav-tabs > li {
+  margin-bottom: 0 !important;
+  margin-right: 4px !important;
+  border-top: 2px solid transparent !important;
+  border-radius: 10px 10px 0 0 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-tabs-custom > .nav-tabs > li > a {
+  color: var(--pz-text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+  padding: 9px 14px !important;
+  border-radius: 9px 9px 0 0 !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  transition: color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li:hover {
+  border-top-color: rgba(196, 181, 253, 0.45) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li > a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active {
+  border-top-color: var(--pz-accent) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active > a,
+.nav-tabs-custom > .nav-tabs > li.active:hover > a {
+  background: rgba(139, 92, 246, 0.18) !important;
+  border-color: var(--pz-border-soft) !important;
+  border-bottom-color: transparent !important;
+  color: #f5f3ff !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active.tab-danger,
+.nav-tabs-custom > .nav-tabs > li.tab-danger:hover {
+  border-top-color: var(--pz-danger) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active.tab-danger > a {
+  background: var(--pz-danger-soft) !important;
+  color: #ffe4e6 !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active.tab-success,
+.nav-tabs-custom > .nav-tabs > li.tab-success:hover {
+  border-top-color: var(--pz-success) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active.tab-warning,
+.nav-tabs-custom > .nav-tabs > li.tab-warning:hover {
+  border-top-color: var(--pz-warning) !important;
+}
+
+.nav-tabs-custom > .nav-tabs > li.active.tab-info,
+.nav-tabs-custom > .nav-tabs > li.tab-info:hover {
+  border-top-color: var(--pz-info) !important;
+}
+
+.nav-tabs-custom > .tab-content {
+  background: transparent !important;
+  color: var(--pz-text-soft) !important;
+  padding: 16px !important;
+}
+
+.nav-tabs-custom.nav-tabs-floating > .nav-tabs {
+  padding: 6px 8px !important;
+  border-bottom: none !important;
+}
+
+.nav-tabs-custom.nav-tabs-floating > .nav-tabs > li {
+  border-radius: 10px !important;
+  border-top: none !important;
+}
+
+.nav-tabs-custom.nav-tabs-floating > .nav-tabs > li > a {
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+}
+
+.nav-tabs-custom.nav-tabs-floating > .nav-tabs > li.active > a,
+.nav-tabs-custom.nav-tabs-floating > .nav-tabs > li.active:hover > a {
+  border-color: var(--pz-accent-border) !important;
+  background: var(--pz-accent-soft) !important;
+}
+
+/* ---------- Admin Tables ---------- */
 .box-body.table-responsive {
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
 }
 
+.table {
+  margin-bottom: 0 !important;
+  color: var(--pz-text-soft) !important;
+}
+
 .table > thead > tr > th,
-.table > tbody > tr > td {
-  border-color: rgba(255, 255, 255, 0.08) !important;
+.table > tbody > tr > th {
+  border-top: none !important;
+  border-bottom: 1px solid var(--pz-border) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--pz-text-muted) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  padding: 10px 12px !important;
+  white-space: nowrap;
+}
+
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  border-top: 1px solid var(--pz-border-soft) !important;
+  color: var(--pz-text-soft) !important;
+  padding: 10px 12px !important;
+  vertical-align: middle !important;
+}
+
+.table > tbody:first-child > tr:first-child > td {
+  border-top: none !important;
+}
+
+.table-hover > tbody > tr:hover,
+.table-hover > tbody > tr:hover + tr.server-description {
+  background-color: rgba(139, 92, 246, 0.09) !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+.table-bordered,
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > td {
+  border-color: var(--pz-border-soft) !important;
+}
+
+/* Admin Status Badges / Labels */
+.label {
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  display: inline-block;
+}
+
+.label-default {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-soft) !important;
+}
+
+.label-success,
+.bg-green {
+  background: var(--pz-success-soft) !important;
+  border: 1px solid var(--pz-success-border) !important;
+  color: #a7f3d0 !important;
+}
+
+.label-warning,
+.bg-yellow {
+  background: var(--pz-warning-soft) !important;
+  border: 1px solid var(--pz-warning-border) !important;
+  color: #fde68a !important;
+}
+
+.label-danger,
+.bg-red,
+.bg-maroon {
+  background: var(--pz-danger-soft) !important;
+  border: 1px solid var(--pz-danger-border) !important;
+  color: #fecdd3 !important;
+}
+
+.label-info {
+  background: var(--pz-info-soft) !important;
+  border: 1px solid var(--pz-info-border) !important;
+  color: #bae6fd !important;
+}
+
+.label-primary,
+.bg-purple {
+  background: var(--pz-accent-soft) !important;
+  border: 1px solid var(--pz-accent-border) !important;
+  color: #ede9fe !important;
+}
+
+/* Keep small-box backgrounds distinct from .label badges */
+.small-box.bg-gray,
+.small-box.bg-blue,
+.small-box.bg-yellow,
+.small-box.bg-green,
+.small-box.bg-red,
+.small-box.bg-maroon {
+  border-radius: 14px !important;
+}
+
+/* ---------- Admin Buttons ---------- */
+body.skin-blue .btn {
+  border-radius: 9px !important;
+  font-weight: 500 !important;
+  transition: filter 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease !important;
+}
+
+body.skin-blue .btn-xs {
+  padding: 3px 8px !important;
+  border-radius: 7px !important;
+  margin: 0 !important;
+}
+
+body.skin-blue .btn-primary {
+  background: linear-gradient(180deg, rgba(154, 114, 250, 0.94), rgba(124, 58, 237, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(109, 40, 217, 0.26) !important;
+}
+
+body.skin-blue .btn-primary:hover,
+body.skin-blue .btn-primary:focus,
+body.skin-blue .btn-primary.active {
+  background: linear-gradient(180deg, #a78bfa, #8b5cf6) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.36) !important;
+}
+
+body.skin-blue .btn-group[data-toggle="buttons"] > .btn-primary:not(.active) {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--pz-border) !important;
+  color: var(--pz-text-muted) !important;
+  box-shadow: none !important;
+}
+
+body.skin-blue .btn-group[data-toggle="buttons"] > .btn-primary:not(.active):hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #ffffff !important;
+}
+
+body.skin-blue .btn-default {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-soft) !important;
+}
+
+body.skin-blue .btn-default:hover,
+body.skin-blue .btn-default:focus {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: var(--pz-border-hover) !important;
+  color: #ffffff !important;
+}
+
+body.skin-blue .btn-success,
+body.skin-blue .btn-green {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.90), rgba(5, 150, 105, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+body.skin-blue .btn-danger {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.90), rgba(225, 29, 72, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+body.skin-blue .btn-warning {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.90), rgba(217, 119, 6, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+body.skin-blue .btn-info {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.88), rgba(2, 132, 199, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Admin Forms, Inputs & Select2 ---------- */
+body.skin-blue label.control-label {
   color: var(--pz-text) !important;
+  font-weight: 500 !important;
 }
 
-.table-hover > tbody > tr:hover {
-  background-color: rgba(255, 255, 255, 0.05) !important;
+body.skin-blue .text-muted,
+body.skin-blue .text-gray,
+body.skin-blue .help-block {
+  color: var(--pz-text-muted) !important;
 }
 
-.form-control {
+body.skin-blue .text-green {
+  color: #34d399 !important;
+}
+
+body.skin-blue .text-danger {
+  color: #fb7185 !important;
+}
+
+.form-control,
+input.form-control,
+textarea.form-control,
+select.form-control {
   background: var(--pz-glass-input) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
   color: var(--pz-text) !important;
   border-radius: 9px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.30) !important;
 }
 
-.btn-primary {
-  background: linear-gradient(180deg, #9a72fa, #7c3aed) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+.form-control:focus {
+  border-color: var(--pz-accent) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 3px var(--pz-accent-ring) !important;
+}
+
+.form-control[disabled],
+.form-control[readonly],
+fieldset[disabled] .form-control {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--pz-text-muted) !important;
+  border-color: var(--pz-border-soft) !important;
+}
+
+.input-group .input-group-addon {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  color: var(--pz-text-soft) !important;
   border-radius: 9px !important;
 }
 
+.input-group > .input-group-addon:first-child {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.input-group > .input-group-addon:last-child {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.input-group > .form-control:not(:first-child):not(:last-child) {
+  border-radius: 0 !important;
+}
+
+.input-group > .form-control:first-child {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.input-group > .form-control:last-child {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.input-group-btn > .btn,
+.input-group-btn > a > .btn {
+  border-radius: 0 !important;
+  white-space: nowrap !important;
+}
+
+.input-group-btn > .btn:last-child,
+.input-group-btn > a:last-child > .btn {
+  border-radius: 0 9px 9px 0 !important;
+}
+
+.well {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--pz-border-soft) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: var(--pz-text-soft) !important;
+}
+
+/* Select2 Dark Liquid Glass */
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--multiple {
+  background: var(--pz-glass-input) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 9px !important;
+  min-height: 36px !important;
+  color: var(--pz-text) !important;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--single,
+.select2-container--default.select2-container--focus .select2-selection--multiple,
+.select2-container--default.select2-container--open .select2-selection--single,
+.select2-container--default.select2-container--open .select2-selection--multiple {
+  border-color: var(--pz-accent) !important;
+  box-shadow: 0 0 0 3px var(--pz-accent-ring) !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--pz-text) !important;
+  line-height: 34px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 34px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: var(--pz-text-muted) transparent transparent transparent !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background: var(--pz-accent-soft) !important;
+  border: 1px solid var(--pz-accent-border) !important;
+  color: #f5f3ff !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  color: var(--pz-accent-light) !important;
+  margin-right: 5px !important;
+}
+
+.select2-dropdown {
+  background: rgba(16, 14, 30, 0.94) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+  overflow: hidden;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  background: var(--pz-glass-input) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 7px !important;
+  color: var(--pz-text) !important;
+}
+
+.select2-results__option {
+  background: transparent !important;
+  color: var(--pz-text-soft) !important;
+  padding: 8px 12px !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.select2-container--default .select2-results__option[aria-selected="true"] {
+  background: rgba(139, 92, 246, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.55), rgba(124, 58, 237, 0.45)) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Admin Alerts & Callouts ---------- */
+.alert {
+  border-radius: 12px !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 22px rgba(0, 0, 0, 0.20) !important;
+}
+
+.alert-danger {
+  background: rgba(136, 19, 55, 0.52) !important;
+  border: 1px solid var(--pz-danger-border) !important;
+  border-left: 4px solid var(--pz-danger) !important;
+  color: #ffe4e6 !important;
+}
+
+.alert-success {
+  background: rgba(6, 78, 59, 0.52) !important;
+  border: 1px solid var(--pz-success-border) !important;
+  border-left: 4px solid var(--pz-success) !important;
+  color: #d1fae5 !important;
+}
+
+.alert-warning {
+  background: rgba(120, 53, 15, 0.50) !important;
+  border: 1px solid var(--pz-warning-border) !important;
+  border-left: 4px solid var(--pz-warning) !important;
+  color: #fef3c7 !important;
+}
+
+.alert-info {
+  background: rgba(12, 74, 110, 0.50) !important;
+  border: 1px solid var(--pz-info-border) !important;
+  border-left: 4px solid var(--pz-info) !important;
+  color: #e0f2fe !important;
+}
+
+.callout {
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--pz-text-soft) !important;
+}
+
+.callout.callout-slim {
+  background: rgba(16, 14, 28, 0.48) !important;
+  color: var(--pz-text-soft) !important;
+}
+
+.callout-slim a {
+  color: var(--pz-accent-light) !important;
+}
+
+.callout.callout-info.callout-slim {
+  border-color: var(--pz-info-border) !important;
+  border-left-color: var(--pz-info) !important;
+  border-right-color: var(--pz-info) !important;
+}
+
+.callout.callout-danger.callout-slim {
+  border-color: var(--pz-danger-border) !important;
+  border-left-color: var(--pz-danger) !important;
+  border-right-color: var(--pz-danger) !important;
+}
+
+.callout.callout-warning.callout-slim {
+  border-color: var(--pz-warning-border) !important;
+  border-left-color: var(--pz-warning) !important;
+  border-right-color: var(--pz-warning) !important;
+}
+
+.callout.callout-success.callout-slim {
+  border-color: var(--pz-success-border) !important;
+  border-left-color: var(--pz-success) !important;
+  border-right-color: var(--pz-success) !important;
+}
+
+/* ---------- Admin Modals, Pagination, Progress, Tooltips ---------- */
+.modal-content {
+  background: rgba(18, 15, 34, 0.90) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--pz-r-lg) !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+  overflow: hidden;
+}
+
+.modal-header,
+.modal-body,
+.modal-footer {
+  background: transparent !important;
+  color: var(--pz-text) !important;
+  border-color: var(--pz-border-soft) !important;
+}
+
+.modal-header .close {
+  color: var(--pz-text-muted) !important;
+  opacity: 0.8 !important;
+  text-shadow: none !important;
+}
+
+.modal-header .close:hover {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.pagination > li > a,
+.pagination > li > span {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text-soft) !important;
+  border-radius: 8px !important;
+  margin: 0 2px !important;
+  padding: 5px 11px !important;
+}
+
+.pagination > li > a:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > .active > a:hover,
+.pagination > .active > span:hover {
+  background: linear-gradient(180deg, #9a72fa, #7c3aed) !important;
+  border-color: var(--pz-accent-border) !important;
+  color: #ffffff !important;
+}
+
+.pagination > .disabled > a,
+.pagination > .disabled > span {
+  background: rgba(255, 255, 255, 0.025) !important;
+  color: var(--pz-text-subtle) !important;
+  border-color: var(--pz-border-soft) !important;
+}
+
+.progress {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #8b5cf6, #c4b5fd) !important;
+  border-radius: 999px !important;
+}
+
+.progress-bar-success {
+  background: linear-gradient(90deg, #10b981, #34d399) !important;
+}
+
+.progress-bar-warning {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24) !important;
+}
+
+.progress-bar-danger {
+  background: linear-gradient(90deg, #f43f5e, #fb7185) !important;
+}
+
+.tooltip-inner {
+  background: rgba(14, 12, 26, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 8px !important;
+  color: var(--pz-text) !important;
+  padding: 5px 10px !important;
+}
+
+.tooltip.bottom .tooltip-arrow {
+  border-bottom-color: rgba(14, 12, 26, 0.94) !important;
+}
+
+.tooltip.top .tooltip-arrow {
+  border-top-color: rgba(14, 12, 26, 0.94) !important;
+}
+
+/* ---------- SweetAlert (Admin Logout & Confirmations) ---------- */
+.sweet-overlay {
+  background: rgba(5, 4, 12, 0.65) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.sweet-alert {
+  background: rgba(18, 15, 34, 0.92) !important;
+  backdrop-filter: var(--pz-blur-modal) !important;
+  -webkit-backdrop-filter: var(--pz-blur-modal) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--pz-r-lg) !important;
+  box-shadow: var(--pz-shadow-pop) !important;
+  font-family: inherit !important;
+}
+
+.sweet-alert h2 {
+  color: #f8f7ff !important;
+  font-weight: 600 !important;
+}
+
+.sweet-alert p {
+  color: var(--pz-text-muted) !important;
+}
+
+.sweet-alert button {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.sweet-alert button.cancel {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid var(--pz-border) !important;
+  color: var(--pz-text) !important;
+}
+
+.sweet-alert button.confirm {
+  background: linear-gradient(180deg, #f43f5e, #e11d48) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.sweet-alert .sa-icon.sa-warning .sa-body,
+.sweet-alert .sa-icon.sa-warning .sa-dot {
+  background-color: var(--pz-warning) !important;
+}
+
+.sweet-alert .sa-icon.sa-warning {
+  border-color: var(--pz-warning) !important;
+}
+
+.sweet-alert .sa-icon.sa-success::before,
+.sweet-alert .sa-icon.sa-success::after,
+.sweet-alert .sa-icon.sa-success .sa-fix {
+  background: transparent !important;
+}
+
+/* ---------- Admin Footer ---------- */
 .main-footer {
-  background: rgba(12, 11, 20, 0.58) !important;
+  background: rgba(12, 11, 22, 0.58) !important;
+  backdrop-filter: var(--pz-blur) !important;
+  -webkit-backdrop-filter: var(--pz-blur) !important;
   border-top: 1px solid var(--pz-border) !important;
   color: var(--pz-text-subtle) !important;
+  padding: 14px 20px !important;
 }
 
-.content-header > h1 {
-  color: #f7f6ff !important;
+.main-footer a {
+  color: var(--pz-accent-light) !important;
+}
+
+/* ---------- Admin Responsive Polish ---------- */
+@media (max-width: 991px) {
+  .skin-blue .content-header > .breadcrumb {
+    background: rgba(16, 14, 28, 0.54) !important;
+    border: 1px solid var(--pz-border-soft) !important;
+    border-radius: 10px !important;
+    padding: 6px 12px !important;
+  }
+
+  .search01 {
+    width: 100% !important;
+  }
 }
 
 @media (max-width: 767px) {
   .skin-blue .main-header .logo {
     border-right: none !important;
+    justify-content: center !important;
   }
+
+  .skin-blue .main-sidebar,
+  .skin-blue .left-side {
+    padding-top: calc(var(--pz-admin-header-h) * 2) !important;
+  }
+
+  .fixed .content-wrapper,
+  .fixed .right-side {
+    padding-top: calc(var(--pz-admin-header-h) * 2) !important;
+  }
+
+  .skin-blue .content-header {
+    padding: 14px 12px 4px !important;
+  }
+
+  .skin-blue .content-header > h1 {
+    font-size: 1.3rem !important;
+  }
+
+  .skin-blue .content-header > h1 > small {
+    display: block;
+    margin-left: 0 !important;
+    margin-top: 3px !important;
+  }
+
   .skin-blue .content {
     padding: 12px !important;
   }
+
+  .box-header > .box-tools {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    padding: 10px 0 0 !important;
+  }
+
+  .box {
+    backdrop-filter: blur(12px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+  }
 }
-CSS
